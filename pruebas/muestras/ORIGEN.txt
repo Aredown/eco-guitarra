@@ -1,0 +1,10 @@
+De dónde salen estos archivos de prueba
+
+Hechos por pruebas/importa-muestras.mjs (música propia, CC0): tres-partes.mid, dos-guitarras.mid, repite.musicxml, arpegio-tab.mxl, dos-guitarras.gp
+
+De las pruebas de alphaTab, https://github.com/CoderLine/alphaTab, (c) Daniel Kuschny y colaboradores, licencia MPL-2.0 (https://mozilla.org/MPL/2.0/), sin cambios:
+  tuplets.gp3                           packages/alphatab/test-data/guitarpro3/
+  fingering.gp4                         packages/alphatab/test-data/guitarpro4/
+  repeat-close.gp5                      packages/alphatab/test-data/guitarpro5/
+  repeat-close-alternate-endings.gpx    packages/alphatab/test-data/guitarpro6/
+  Bach_Prelude_BWV999.gp                website/static/files/ (4 compases; la música de Bach es de dominio público)

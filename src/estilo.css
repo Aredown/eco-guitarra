@@ -56,3 +56,4 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 h2{outline:none}#dHola h2{margin-top:18px}
 main #stat{top:0;padding:1px 10px;font-size:13px}#coach:has(#cInfo:empty) #cPh{grid-column:1/4}
 @media(min-width:821px) and (max-width:1460px) and (min-height:521px){.bar{gap:7px}.bar .chip{padding:6px 9px;font-size:13.5px}.bar .sp>span{display:none}}
+#pru{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:0 14px}#pru summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:12px 0}#pru summary::-webkit-details-marker{display:none}#pru summary span{color:var(--dim);font-size:14px}#pruS:empty{display:none}#pruS{margin:10px 0;font-weight:600}

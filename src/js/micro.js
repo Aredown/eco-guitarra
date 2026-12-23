@@ -15,7 +15,7 @@ export class Micro {
   async enchufa() {
     const c = this.son.ctx; await this.obrero(); if (!this.mod) { await c.audioWorklet.addModule(new URL('toma.js', this.base)); this.mod = true; }
     this.nodo = new AudioWorkletNode(c, 'toma', { numberOfInputs: 2, numberOfOutputs: 1, channelCountMode: 'max' }); this.fuente.connect(this.nodo, 0, 0); this.son.fin.connect(this.nodo, 0, 1); const z = c.createGain(); z.gain.value = 0; this.nodo.connect(z); z.connect(c.destination);
-    this.w.postMessage({ cero: 1 }); this.pon({ audifonos: this.audifonos }); this.nodo.port.onmessage = ({ data: d }) => this.w.postMessage(d, [d.mic.buffer, d.ref.buffer]);
+    this.w.postMessage({ cero: 1 }); this.pon({ audifonos: this.audifonos }); this.nodo.port.onmessage = ({ data: d }) => { this.toma?.push([d.mic.slice(), d.ref.slice()]); this.w.postMessage(d, [d.mic.buffer, d.ref.buffer]); };
   }
   pon(x) { if ('audifonos' in x) this.audifonos = x.audifonos; this.w?.postMessage({ pon: x }); }
   /** segundos entre que la app manda un sonido y el micrófono lo entrega: sirve para poner cada nota en su tiempo */
