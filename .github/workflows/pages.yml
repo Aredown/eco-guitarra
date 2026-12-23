@@ -22,7 +22,7 @@ jobs:
   publicar:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.dos.outputs.page_url || steps.uno.outputs.page_url }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -42,7 +42,17 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           path: dist
-      - id: deployment
+      # GitHub a veces tarda unos segundos en ver el paquete recién subido: se espera y, si aun así falla, se intenta otra vez
+      - run: sleep 8
+      - id: uno
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.uno.outcome == 'failure'
+        run: sleep 30
+      - id: dos
+        if: steps.uno.outcome == 'failure'
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
