@@ -1,0 +1,20 @@
+// Cuando el navegador no puede abrir un audio: los formatos sin comprimir de Mac (AIFF y CAF) se leen aquí; de los demás se dice qué son, para que la persona sepa qué hacer.
+const txt = (b, o, n) => String.fromCharCode(...b.subarray(o, o + n)), hay = (b, s) => { const c = [...s].map(x => x.charCodeAt(0)), una = (a, z) => { for (let i = a; i < z; i++) { let k = 0; while (k < c.length && b[i + k] === c[k]) k++; if (k === c.length) return true; } return false; }, n = b.length - c.length + 1; return una(0, Math.min(n, 3e6)) || una(Math.max(0, n - 3e6), n); };
+/** qué es, por lo que trae adentro: { que: 'vacio' | 'web' | 'drm' | 'mudo' | 'roto' | 'aiff' | 'caf' | 'otro', n: nombre } */
+export function formato(b, nombre = '') {
+  const ext = (/\.([a-z0-9]{1,5})$/i.exec(nombre)?.[1] || '').toUpperCase(), s = txt(b, 0, 64); if (!b.length) return { que: 'vacio', n: ext }; if (/^(\xef\xbb\xbf)?\s*(<!doctype|<html|<\?xml|<head|\{")/i.test(s)) return { que: 'web', n: ext };
+  if (s.startsWith('FORM') && /^AIF[FC]/.test(s.slice(8))) return { que: 'aiff', n: 'AIFF' }; if (s.startsWith('caff')) return { que: 'caf', n: 'CAF' }; if (s.startsWith('#!AMR')) return { que: 'otro', n: 'AMR' }; if (s.startsWith('\x30\x26\xb2\x75')) return { que: 'otro', n: 'WMA' }; if (s.startsWith('MAC ')) return { que: 'otro', n: 'APE' };
+  if (s.slice(4, 8) === 'ftyp') { if (hay(b, 'drms') || hay(b, 'enca')) return { que: 'drm', n: ext || 'M4A' }; if (!hay(b, 'soun')) return { que: 'mudo', n: ext || 'MP4' }; return { que: 'otro', n: hay(b, 'alac') ? 'M4A (ALAC)' : ext || 'MP4' }; }
+  return { que: /^(MP3|WAV|OGG|OPUS|FLAC|WEBM|M4A|MP4|AAC)$/.test(ext) ? 'roto' : 'otro', n: ext };
+}
+const mide = (b, o, bits, flota, chico) => { const v = new DataView(b.buffer, b.byteOffset); return flota ? bits === 64 ? i => v.getFloat64(o + i * 8, chico) : i => v.getFloat32(o + i * 4, chico) : bits === 8 ? i => v.getInt8(o + i) / 128 : bits === 16 ? i => v.getInt16(o + i * 2, chico) / 32768 : bits === 24 ? i => { const q = o + i * 3; return (chico ? b[q] | b[q + 1] << 8 | v.getInt8(q + 2) << 16 : b[q + 2] | b[q + 1] << 8 | v.getInt8(q) << 16) / 8388608; } : bits === 32 ? i => v.getInt32(o + i * 4, chico) / 2147483648 : null; };
+const saca = (b, o, lar, C, bits, flota, chico, sr) => { const f = mide(b, o, bits, flota, chico), n = Math.floor(Math.min(lar, b.length - o) / (C * bits / 8)); if (!f || n < 1 || !(sr >= 4000 && sr <= 384000) || C < 1 || C > 32) return null; const x = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let c = 0; c < C; c++) s += f(i * C + c); x[i] = s / C; } return { x, sr }; };
+/** AIFF y AIFC sin comprimir -> { x: una pista, sr } o null */
+export function aiff(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 12, C = 0, bits = 0, sr = 0, cod = 'NONE', d = null; while (o + 8 <= b.length) { const id = txt(b, o, 4), n = v.getUint32(o + 4); if (id === 'COMM' && o + 26 <= b.length) { C = v.getInt16(o + 8); bits = v.getInt16(o + 14); sr = (v.getUint32(o + 18) * 2 ** 32 + v.getUint32(o + 22)) * 2 ** ((v.getUint16(o + 16) & 0x7fff) - 16383 - 63); if (n >= 22) cod = txt(b, o + 26, 4); } if (id === 'SSND' && o + 12 <= b.length) d = [o + 16 + v.getUint32(o + 8), n - 8]; o += 8 + n + (n & 1); }
+  if (!d || !C) return null; const fl = /^fl(32|64)$/i.exec(cod); if (!fl && !/^(NONE|twos|sowt|in24|in32)$/.test(cod)) return null; return saca(b, d[0], d[1], C, fl ? +fl[1] : bits + 7 & ~7, !!fl, cod === 'sowt', sr);
+}
+/** CAF sin comprimir (lpcm) -> igual */
+export function caf(b) {
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength); let o = 8, D = null; while (o + 12 <= b.length) { const id = txt(b, o, 4); let n = Number(v.getBigInt64(o + 4)); if (id === 'desc' && o + 44 <= b.length) D = { sr: v.getFloat64(o + 12), cod: txt(b, o + 20, 4), fl: v.getUint32(o + 24), C: v.getUint32(o + 36), bits: v.getUint32(o + 40) }; if (id === 'data') { if (n < 0) n = b.length - o - 12; return D?.cod === 'lpcm' ? saca(b, o + 16, n - 4, D.C, D.bits, !!(D.fl & 1), !!(D.fl & 2), D.sr) : null; } if (n < 0) return null; o += 12 + n; } return null;
+}

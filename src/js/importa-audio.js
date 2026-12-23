@@ -5,12 +5,15 @@ const SR = 16000, HOP = 256, DT = HOP / SR, P0 = 36, NP = 53, MAXS = 900;
 export const UMBRAL = .7;
 
 /** archivo de audio (o video) -> Float32Array a 16 kHz, una pista */
-async function pcm(ab, h) {
+async function pcm(ab, h, nombre) {
   let b = null; const O = window.OfflineAudioContext || window.webkitOfflineAudioContext, abre = (c, a) => new Promise((ok, no) => { const q = c.decodeAudioData(a, ok, no); q?.catch?.(no); });
-  try { b = await abre(new O(1, 1, SR), ab.slice(0)); } catch { await h.son.inicia(); b = await abre(h.son.ctx, ab); }
-  const n = Math.min(b.length, MAXS * b.sampleRate), x = new Float32Array(n), C = b.numberOfChannels; for (let c = 0; c < C; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) x[i] += d[i] / C; } if (b.sampleRate === SR) return x;
-  const { Remuestra } = await import('../oido/remuestra.js'), R = new Remuestra(b.sampleRate), l = []; for (let i = 0; i < n; i += 48000) { l.push(R.mete(x.subarray(i, i + 48000))); if (i % 480000 === 0) await new Promise(r => setTimeout(r)); } const y = new Float32Array(l.reduce((s, a) => s + a.length, 0)); let o = 0; for (const a of l) { y.set(a, o); o += a.length; } return y;
+  try { b = await abre(new O(1, 1, SR), ab.slice(0)); } catch { try { await h.son.inicia(); b = await abre(h.son.ctx, ab.slice(0)); } catch (e) {
+    const F = await import('./importa-formatos.js'), u = new Uint8Array(ab), { que, n } = F.formato(u, nombre), { T } = h, r = que === 'aiff' ? F.aiff(u) : que === 'caf' ? F.caf(u) : null; console.warn('audio que no abre:', que, n, u.length, e); if (r) return baja(r.x.subarray(0, MAXS * r.sr), r.sr);
+    throw claro(que === 'vacio' ? T.iHueco : que === 'web' ? T.iWeb : que === 'drm' ? T.iDrm : que === 'mudo' ? T.iMudo : que === 'roto' ? T.iRoto(n) : T.iFormato(n)); } }
+  const n = Math.min(b.length, MAXS * b.sampleRate), x = new Float32Array(n), C = b.numberOfChannels; for (let c = 0; c < C; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) x[i] += d[i] / C; } return baja(x, b.sampleRate);
 }
+/** a 16 kHz */
+async function baja(x, sr) { if (sr === SR) return x; const n = x.length, { Remuestra } = await import('../oido/remuestra.js'), R = new Remuestra(sr), l = []; for (let i = 0; i < n; i += 48000) { l.push(R.mete(x.subarray(i, i + 48000))); if (i % 480000 === 0) await new Promise(r => setTimeout(r)); } const y = new Float32Array(l.reduce((s, a) => s + a.length, 0)); let o = 0; for (const a of l) { y.set(a, o); o += a.length; } return y; }
 /** volumen parejo, para que una grabación bajita también se oiga */
 export function nivela(x) { let m = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > m) m = a; } if (m > 1e-4) { const g = .6 / m; for (let i = 0; i < x.length; i++) x[i] *= g; } return x; }
 
@@ -38,11 +41,11 @@ export function limpia({ n, lv }, umbral = UMBRAL) {
 export function aCancion(n, es) {
   if (n.length < 3) return null; const R = ritmo(n), N = n.map(e => { const t = R.pone(e.t); return { t, d: Math.min(6, Math.max(.2, R.lleva(e.t + e.d) - t)), p: e.p }; }); const P = enCompases([{ nombre: '', nivel: 2, afin: null, capo: 0, n: N }], R.sig, R.B, [[0, R.bpm]]); return P.pis.length ? arma(P, P.pis[0], { es }) : null;
 }
-async function deAudio(ab, h, es) {
-  const { T } = h; h.progr(T.iOye, 0); const pesos = fetch(new URL('oido.bin', h.BASE)).then(r => { if (!r.ok) throw Error('oido.bin ' + r.status); return r.arrayBuffer(); }); let x; try { x = await pcm(ab, h); } catch (e) { pesos.catch(() => { }); console.warn(e); throw claro(T.iMal); }
+async function deAudio(ab, h, es, nombre = '') {
+  const { T } = h; h.progr(T.iOye, 0); const pesos = fetch(new URL('oido.bin', h.BASE)).then(r => { if (!r.ok) throw Error('oido.bin ' + r.status); return r.arrayBuffer(); }); let x; try { x = await pcm(ab, h, nombre); } catch (e) { pesos.catch(() => { }); throw e; }
   const r = await oyeTodo(nivela(x), await pesos, v => h.progr(T.iOye, .02 + .96 * v)); const c = aCancion(limpia(r), es); if (!c) throw claro(T.iVacio); await guarda(c); return c;
 }
-export const audio = async (file, h, es) => deAudio(await file.arrayBuffer(), h, es);
+export const audio = async (file, h, es) => deAudio(await file.arrayBuffer(), h, es, file.name);
 
 export async function pestana(h) {
   const { T } = h; h.progr(T.iPesta, null); let f; try { f = await navigator.mediaDevices.getDisplayMedia({ video: { width: { max: 320 }, height: { max: 180 }, frameRate: { max: 1 } }, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, suppressLocalAudioPlayback: false }, selfBrowserSurface: 'exclude', systemAudio: 'include' }); } catch (e) { if (e.name === 'NotAllowedError' || e.name === 'AbortError') return null; console.warn(e); throw claro(T.iSinAud); }
