@@ -55,3 +55,4 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 @media(max-height:520px){#ceC{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center}#ceC .ilu{grid-row:1/4;max-height:56vh}}
 h2{outline:none}#dHola h2{margin-top:18px}
 main #stat{top:0;padding:1px 10px;font-size:13px}#coach:has(#cInfo:empty) #cPh{grid-column:1/4}
+@media(min-width:821px) and (max-width:1460px) and (min-height:521px){.bar{gap:7px}.bar .chip{padding:6px 9px;font-size:13.5px}.bar .sp>span{display:none}}

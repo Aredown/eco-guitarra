@@ -124,3 +124,17 @@ class Fabrica:
         if rnd.random() < .06: y = np.clip(y * 3, -niv, niv)
         if rnd.random() < .5: y = y + rs.standard_normal(n) * 10 ** (rnd.uniform(-95, -66) / 20)
         return y.astype(np.float32), ata, None if ref is None else (ref * niv).astype(np.float32)
+    def clip_eco(s, seed, dur=6.0):
+        """con la app sonando en las bocinas y el eco SIN quitar: devuelve micrófono, ataques, salida de la app y cuánto dura el calentamiento del filtro"""
+        rnd = random.Random(seed); rs = np.random.default_rng(seed); pre = rnd.choice([0, 256 * 125, 256 * 250, 256 * 375, 256 * 375]); n = int(dur * SR); m = n + pre; T = m / SR; tp = pre / SR; q = rnd.random(); g, ga = s.guitarra(rnd), rnd.choice(s.re) if rnd.random() < .7 else s.guitarra(rnd)
+        app = s.musica(rnd, T); app = [e for e in app if e[0] < T]
+        if q < .36: ev = []
+        elif q < .76: ev = [[t + rnd.gauss(0, .035) + rnd.choice([0, 0, 0, .06]), k, p, rnd.uniform(1.5, 4), d] for t, k, p, _, d in app if t > tp and rnd.random() > .15]
+        else: ev = [[e[0] + tp, *e[1:]] for e in s.musica(rnd, dur)]
+        if q > .6 and rnd.random() < .5: app = [e for e in app if e[0] < tp or rnd.random() < .6]
+        y, ata = s.toca(ev, g, rnd, m); y = fftconvolve(y, cuarto(rs, rnd.uniform(.12, .6), rnd.uniform(.05, .6)))[:m]; y = fftconvolve(y, eq(m, rs, rnd.uniform(2, 8)))[32:m + 32]; y = np.pad(y, (0, m - len(y))); y = y / (np.abs(y).max() + 1e-6) if ev else y
+        r, _ = s.toca(app, ga, rnd, m, afin=0, simpatia=False); r = r / (np.abs(r).max() + 1e-6) * 10 ** (rnd.uniform(-14, -2) / 20)
+        ret = int(rnd.uniform(.03, .3) * SR); b, a = butter(2, rnd.uniform(120, 500) / 8000, 'high'); e = lfilter(b, a, r); e = fftconvolve(e, eq(m, rs, 8))[32:m + 32]; e = np.pad(e, (0, m - len(e))); k = rnd.uniform(0, 2) if rnd.random() < .7 else 0; e = np.tanh(e * k) / k if k > .05 else e
+        e = fftconvolve(e, cuarto(rs, rnd.uniform(.1, .5), rnd.uniform(.05, .45)))[:m]; e = e / (np.abs(e).max() + 1e-6) * 10 ** (rnd.uniform(-24, 6) / 20); x = y + s.ruidos(m, rnd, rs, rnd.choice([.1, .3, 1])); x[ret:] += e[:m - ret]
+        x = x / (np.abs(x).max() + 1e-6) * 10 ** (rnd.uniform(-34, -2) / 20); x = x + rs.standard_normal(m) * 10 ** (rnd.uniform(-95, -70) / 20)
+        return x.astype(np.float32), [(t - tp, p, v) for t, p, v in ata if t >= tp], r.astype(np.float32), pre

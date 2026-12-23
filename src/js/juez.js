@@ -1,6 +1,6 @@
 // Decide si lo que se oyó es lo que tocaba. No sabe de pantallas ni de audio, así se puede probar solo (pruebas/).
 // Lo esperado se acepta con poca seguridad; para marcar un error pide mucha y descarta lo que tiene otra explicación.
-export const U = { bien: .16, nuevo: .3, mal: .62, junta: .75, acorde: .6 };
+export const U = { bien: .16, espera: .3, cerca: .5, nuevo: .3, mal: .62, junta: .75, acorde: .6 };
 const ARMON = [12, 19, 24, 28, 31, 34, 36];
 /** cuántas notas de un golpe hacen falta: una sola, ésa; dos, las dos; tres o más, el 60 % */
 export const hacenFalta = (n, ac) => ac ? Math.max(2, Math.ceil(n * .5)) : n <= 2 ? n : Math.ceil(n * U.acorde);
@@ -14,16 +14,18 @@ export class Juez {
     for (const [q, u] of this.rec) if (t - u < 3 && (q === p && t - u < .12 || t - u < 1.2 && ARMON.includes(p - q) || t - u < .15 && Math.abs(p - q) === 12)) return 'suena';
     for (const [q, u] of this.app) if (Math.abs(t - u) < .16 && (q === p || ARMON.includes(p - q))) return 'app'; return null;
   }
+  /** ¿la app acaba de sonar justo esa nota (o, con null, cualquiera)? Entonces oírla no prueba que la tocó la persona */
+  eco(p, t) { for (let i = this.app.length - 1; i >= 0; i--) { const d = t - this.app[i][1]; if (d > -.07 && d < .13 && (p === null || this.app[i][0] === p)) return true; } return false; }
   anota(p, t) { this.rec.push([p, t]); if (this.rec.length > 60) this.rec.shift(); }
   // ---------- Espérame: un paso a la vez
-  espera(paso) { this.paso = paso; this.oidas = new Map(); this.mal = 0; this.pend = []; }
+  espera(paso) { this.paso = paso; this.oidas = new Map(); }
   /** devuelve {listo} | {oida: p} | {mal: p} | null */
   oye(e, sig) {
     const P = this.paso; if (!P) return null; const esp = P.n.map(n => n.p), { p, x, t } = e; let q = null;
-    if (esp.includes(p)) { if (x >= U.bien) q = p; }
+    if (esp.includes(p)) { if (this.eco(p, t)) return null; if (x >= (this.eco(null, t) ? U.cerca : U.espera)) q = p; }
     if (q !== null && this.oidas.has(q)) { this.anota(p, t); if (P.n.length > 1 && t - this.oidas.get(q) > U.junta) this.oidas.set(q, t); return null; }
     if (q !== null) {
-      this.anota(p, t); this.oidas.set(q, t); for (const [z, u] of this.oidas) if (t - u > (P.ac ? 1.1 : U.junta * 1.6)) this.oidas.delete(z);
+      this.anota(p, t); this.oidas.set(q, t); for (const [z, u] of this.oidas) if (t - u > (P.ac ? .6 : U.junta * 1.6)) this.oidas.delete(z);
       if (this.oidas.size >= hacenFalta(esp.length, P.ac)) return { listo: 1, oidas: new Set(this.oidas.keys()) }; return { oida: q };
     }
     if (P.ac) return x >= U.mal ? (this.anota(p, t), null) : null;

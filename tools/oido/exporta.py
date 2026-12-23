@@ -2,7 +2,7 @@
 import sys, json, struct, numpy as np, torch
 from red import Red
 n = Red(); n.load_state_dict(torch.load(sys.argv[1])); P = [(k, v.detach().numpy().astype(np.float16)) for k, v in n.named_parameters()]
-h = json.dumps({'capas': [[k, int(v.size)] for k, v in P]}).encode(); h += b' ' * (-(len(h)) % 4)
+h = json.dumps({'norma': 2, 'capas': [[k, int(v.size)] for k, v in P]}).encode(); h += b' ' * (-(len(h)) % 4)
 open(sys.argv[2], 'wb').write(struct.pack('<I', len(h)) + h + b''.join(v.tobytes() for _, v in P))
 if len(sys.argv) > 3:
     from fabrica import Fabrica; from rasgos import rasgos

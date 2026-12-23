@@ -27,11 +27,11 @@ def espectro(x, L, N, W, F):
     m = np.abs(sfft.rfft(fr * W.astype(np.float32), N, axis=1)) * (2 / W.sum())
     return (F @ m.T).T
 PISO = 10 ** -3.7; DEC = np.exp(-HOP / SR / 2.5)
-def rasgos(x, ref=None):
+def rasgos(x, ref=None, norma=2):
     """x: micrófono (ya sin eco); ref: lo que se calcula que llega de las bocinas. Devuelve uint8 [T, 82*3 + 82 + 82]"""
     a, b = espectro(x, L1, N1, W1, F1), espectro(x, L2, N2, W2, F2); T = len(a)
     r = np.zeros((T, NS)) if ref is None else espectro(ref, L1, N1, W1, F1R)
-    mx = a.max(1); l = np.empty(T); c = PISO
+    mx = a.max(1) if norma < 2 or ref is None else np.maximum(a.max(1), r.max(1)); l = np.empty(T); c = PISO
     for t in range(T): c = max(c * DEC, mx[t], PISO); l[t] = c
     n = lambda m: np.clip((np.log10(m + 1e-7) - np.log10(l)[:, None]) / 3 + 1, 0, 1.2) * 212.5
     return np.concatenate([n(a), n(b), n(r)], 1).round().astype(np.uint8), l

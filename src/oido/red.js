@@ -22,7 +22,7 @@ export class Red {
     const { arr, capa, rapida } = taller(); this.capa = sinWasm ? capaJS : capa; this.rapida = rapida && !sinWasm;
     const dv = new DataView(buf), n = dv.getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let o = 4 + n; const w = this.w = {};
     for (const [k, m] of h.capas) { const a = arr(m); for (let i = 0; i < m; i++, o += 2) { const u = dv.getUint16(o, true), e = u >> 10 & 31, f = u & 1023; a[i] = (u >> 15 ? -1 : 1) * (e ? 2 ** (e - 15) * (1 + f / 1024) : 2 ** -14 * f / 1024); } w[k] = a; }
-    this.temp = h.temp || 1; const c = this.c = 32, e = this.e = 40, b = this.b = 12;
+    this.temp = h.temp || 1; this.norma = h.norma || 1; const c = this.c = 32, e = this.e = 40, b = this.b = 12;
     this.ix = []; for (let p = P0; p < P0 + NP; p++) { for (const a of ARM) for (let j = 0; j < 3; j++) { const k = 3 * (p + a - B0) + j; this.ix.push(k >= 0 && k < NS * 3 ? k : -1); } for (const a of ARM2) { const k = p + a - B0; this.ix.push(k >= 0 && k < NS ? NS * 3 + k : -1); } for (const a of ARMR) { const k = p + a - B0; this.ix.push(k >= 0 && k < NS ? NS * 4 + k : -1); } }
     this.ne = ARM.length * 3 + ARM2.length + ARMR.length; this.x0 = arr(NP * (this.ne + 1)); this.h0 = [0, 1, 2].map(() => arr(NP * e)); this.i0 = 0;
     this.x1 = arr(NP * e * 9); this.y1 = arr(NP * c); this.r = arr(NP * b); this.m1 = arr(NP * (c * 2 + b * NG)); this.y = arr(NP * c); this.m2 = arr(NP * (c + b * NG)); this.z = arr(NP * c);
