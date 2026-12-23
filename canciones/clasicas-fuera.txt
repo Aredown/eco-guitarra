@@ -1,0 +1,20 @@
+BachJS_BWV988_bwv-988-guitar_bwv-988-guitar-lys_mutopia-header.: sin notas
+BachJS_BWV997_Bach_Preludio_BWV997_Bach_Preludio_BWV997: repetida
+BeethovenLv_O67_sym5-1-guitar-duo_sym5-1-guitar-duo: repetida
+BoismortierJBd_O52_Premier_Balet_de_Village_Premier_Balet_de_Village-lys_common_mutopia-header.: autor
+BrownCJ_lullaby_lullaby: autor
+BurnsD_two-duo_two-duo: autor
+CarcassiM_O59_TwoMinorPreludes_TwoMinorPreludes: repetida
+GershwinG_rialto_ripples_rialto_ripples-lys_rialto_ripples-music: autor
+LoeilletJB_Op2No12_Op2No12-lys_common_mutopia-header.: autor
+LutkinPC_TheLordBlessYou_guitar-duo_guitar-duo: autor
+MozartWA_KV265_guitar-duo-varV_guitar-duo-varV: repetida
+OlsonJJ_recuerdos-luna_recuerdos-luna: autor
+PapezikR_forsting_forsting: autor
+PapezikR_twelvetone_twelvetone: autor
+SorF_O22_grande-sonate_grande-sonate-lys_header.: sin notas
+TarregaF_recuerdos_recuerdos-lys_recuerdos-let: repetida
+WorrallH_SpanishFandango1882_SpanishFandango1882: autor
+GiulianiM_O15_giuliani-op15_giuliani-op15-lys_giuliani-op15 0: difícil de digitar o tamaño (2598, 0.001)
+MatiegkaWT_Matiegka5_Matiegka5 0: difícil de digitar o tamaño (2676, 0.000)
+VidalPA_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes 0: difícil de digitar o tamaño (2719, 0.000)

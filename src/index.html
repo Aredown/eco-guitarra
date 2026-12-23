@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{{titulo}}</title>
+{{cabeza}}
+<style>{{css}}</style></head><body>
+<div id="top"><header>
+  <button id="bLib" class="song"><span class="logo" aria-hidden="true"></span><span><b id="sName">{{elige}}</b><small id="sBy"></small></span></button>
+  <div class="seg" id="mode" role="radiogroup" aria-label="{{modo}}"><button data-v="learn">{{aprender}}</button><button data-v="listen">{{escuchar}}</button><button data-v="wait">{{esperame}}</button><button data-v="tempo">{{atempo}}</button></div>
+  <button id="bIn" class="pill"><i></i><span>{{conectar}}</span><meter id="lvl" min="0" max="1" value="0" hidden></meter></button>
+</header>
+<div class="bar" id="bar">
+  <button id="play" class="go" aria-label="{{tocar}}"></button><button id="rew" class="ic" title="{{inicio}}" aria-label="{{inicio}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM20 5v14L9.6 12z"/></svg></button>
+  <label class="sp"><span>{{velocidad}}</span> <input type="range" id="speed" min="10" max="120" step="5" aria-label="{{velocidad}}"><output id="speedO"></output></label>
+  <button id="bMore" class="ic" aria-label="{{masOp}}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4zM4 15.5h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4z"/></svg></button>
+  <div id="more"><div class="seg sm" id="path" role="radiogroup" aria-label="{{camino}}"><button data-v="mel">{{melodia}}</button><button data-v="todo">{{completa}}</button><button data-v="aco">{{acordes}}</button></div>
+  <button id="bTune" class="chip">{{afinar}}</button><button id="bGuit" class="chip">{{miGuit}}</button><button id="bGuide" class="chip">{{musica}}</button><button id="bMet" class="chip">{{metro}}</button><button id="bCamb" class="chip">{{cambios}}</button><button id="bAuto" class="chip" title="{{aceleraT}}">{{acelera}}</button><button id="bFull" class="chip" hidden>{{pantalla}}</button></div>
+</div></div>
+<div id="mid"><div class="tl"><canvas id="mini"></canvas><button id="bLoop" class="chip" hidden>{{quitaRep}}</button></div>
+<div id="coach" hidden><small id="cPh"></small><b id="cDo"></b><span id="cInfo" role="status"></span><span id="cDots" aria-hidden="true"></span><span class="sp2"></span><button id="cBack" class="chip" aria-label="{{repFrase}}"><span>{{repFrase}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 5h2.2A5 5 0 1 0 12 7v3.2L7.2 6 12 1.8z"/></svg></button><button id="cNext" class="chip" aria-label="{{saltar}}"><span>{{saltar}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10.4-7zM15.4 5H18v14h-2.6z"/></svg></button></div></div>
+<main><canvas id="cv"></canvas><span id="stat"></span><div id="msg" role="status">{{cargando}}</div></main>
+
+<dialog id="dLib"><div class="dh"><h2 tabindex="-1" autofocus>{{canciones}}</h2><a id="bIdioma" class="chip" href="{{otraUrl}}" hreflang="{{otroLang}}" lang="{{otroLang}}">{{otroIdioma}}</a><button id="bShare" class="chip">{{compartir}}</button><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div class="row"><input type="search" id="find" placeholder="{{busca}}" aria-label="{{buscaL}}"></div>
+  <div id="inst" class="many" hidden><b>{{instala}}</b><span id="instT"></span><button id="bInst" class="pri" hidden>{{instalar}}</button></div>
+  <button id="bCero" class="many"><b>{{cero}}</b><span>{{ceroS}}</span></button>
+  <details id="impBox" hidden><summary><b>{{agrega}}</b><span>{{agregaS}}</span></summary>
+    <div class="row"><button id="iTab">{{aTab}}</button><button id="iAud">{{aAud}}</button><button id="iPes" hidden>{{aPest}}</button></div><p class="fine">{{aNota}}</p>
+    <div id="prog" hidden><progress max="1" value="0"></progress><span></span><button id="recStop" hidden>{{aFin}}</button></div><div id="pistas" hidden></div><p id="iErr" class="err" role="alert"></p></details>
+  <div id="list"></div>
+  <input type="file" id="fTab" accept="{{acepta}}" hidden><input type="file" id="fAud" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.flac" hidden></dialog>
+
+<dialog id="dHola"><h2 tabindex="-1" autofocus>{{hola}}</h2><p>{{holaN}}</p><button id="hCero" class="big pri"><b>{{holaCero}}</b></button><button id="hSe" class="big"><b>{{holaSe}}</b></button></dialog>
+
+<dialog id="dCero"><div class="dh"><h2 tabindex="-1" autofocus id="ceT"></h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div><div id="ceC"></div><div class="row ceB"><button id="ceA">{{ant}}</button><span id="ceD" aria-hidden="true"></span><button id="ceS" class="pri">{{sig}}</button></div></dialog>
+
+<dialog id="dCred"><div class="dh"><h2 tabindex="-1" autofocus>{{creditos}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <p>{{cred1}}</p><ul id="credL" class="cred"></ul><p>{{cred3}}</p><h3>{{credSon}}</h3><ul class="cred"><li><a href="https://github.com/freepats/spanish-classical-guitar" target="_blank" rel="noopener">{{credClas}}</a>, CC0.</li><li><a href="https://github.com/sfzinstruments/karoryfer.shinyguitar" target="_blank" rel="noopener">{{credAcus}}</a>, CC0.</li><li><a href="https://github.com/sfzinstruments/karoryfer.emilyguitar" target="_blank" rel="noopener">{{credElec}}</a>, CC0.</li></ul>
+  <h3>{{cred2}}</h3><ul class="cred"><li><a href="https://github.com/CoderLine/alphaTab" target="_blank" rel="noopener">{{credTab}}</a>, <a href="https://www.mozilla.org/MPL/2.0/" target="_blank" rel="noopener">MPL-2.0</a>.</li><li>{{credNsy}}.</li></ul></dialog>
+
+<dialog id="dIn"><div class="dh"><h2 tabindex="-1" autofocus>{{dConecta}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <p>{{dAsk}}</p><div class="row two"><button id="cMic" class="big"><b>{{mic}}</b><small>{{micS}}</small></button><button id="cCab" class="big" hidden><b>{{cable}}</b><small>{{cableS}}</small></button></div><p id="inErr" class="err" role="alert"></p>
+  <div id="micOpt" hidden><label>{{microfono}} <select id="dev"></select></label><div class="test"><div id="heard">{{prueba}}</div></div></div>
+  <label class="ck"><input type="checkbox" id="phones"> {{audif}}</label><p class="fine">{{audifN}}</p>
+  <div class="row" id="inGo" hidden><button id="cGo" class="pri">{{listo}}</button><button id="cTune">{{antesAf}}</button></div><p class="fine">{{cerca}}</p></dialog>
+
+<dialog id="dTune"><div class="dh"><h2 tabindex="-1" autofocus>{{dAfina}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div id="afNota"><b>–</b><span id="afQue">{{afNada}}</span></div><canvas id="afCv"></canvas><div id="afCu" role="group"></div>
+  <div class="row"><button id="afOir">{{afOir}}</button><select id="afAf" aria-label="{{afinacion}}">{{afinaciones}}</select><button id="afOk" class="pri">{{afSeguir}}</button></div><p class="fine">{{afAuto}}</p></dialog>
+
+<dialog id="dGuit"><div class="dh"><h2 tabindex="-1" autofocus>{{dGuit}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <h3>{{suena}}</h3><div class="seg" id="tipo" role="radiogroup" aria-label="{{suena}}"><button data-v="clasica">{{clasica}}</button><button data-v="acustica">{{acustica}}</button><button data-v="electrica">{{electrica}}</button></div>
+  <label>{{afinacion}} <select id="gAf">{{afinaciones}}</select></label><label>{{cejilla}} <select id="gCe">{{cejillas}}</select></label><p class="fine">{{guitN}}</p>
+  <label class="ck"><input type="checkbox" id="gZu"> {{zurdo}}</label><label class="ck"><input type="checkbox" id="gFa"> {{facilA}}</label><label>{{rasgT}} <select id="gRa"><option value="0">{{rasg0}}</option><option value="1">{{rasg1}}</option></select></label></dialog>
+
+<dialog id="dGuide"><div class="dh"><h2 tabindex="-1" autofocus>{{dGuia}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <label class="ck"><input type="checkbox" id="gOn"> {{gOn}}</label><label>{{gVol}} <input type="range" id="gVol" min="0.1" max="1" step="0.05"></label><p class="fine">{{gN}}</p></dialog>
+
+<dialog id="dCamb"><div class="dh"><h2 tabindex="-1" autofocus>{{dCamb}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div class="row"><label>{{cambDe}} <select id="kA"></select></label><label>{{cambA}} <select id="kB"></select></label></div><canvas id="kCv"></canvas>
+  <div class="kn"><span><b id="kN">0</b><small>{{cambEst}}</small></span><span><b id="kT">60</b><small>s</small></span><span><b id="kM">–</b><small>{{cambMej}}</small></span></div><p id="kMsg" class="fine" role="status">{{cambN}}</p><div class="row"><button id="kGo" class="pri">{{cambVa}}</button></div></dialog>
+<script type="module" src="{{base}}app.js"></script>
+<!-- Eco Guitarra. Código en https://github.com/Aredown/eco-guitarra. Partituras de Mutopia Project; créditos en «Créditos y licencias» y en CREDITOS.md -->
+</body></html>

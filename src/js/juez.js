@@ -1,0 +1,45 @@
+// Decide si lo que se oyó es lo que tocaba. No sabe de pantallas ni de audio, así se puede probar solo (pruebas/).
+// Lo esperado se acepta con poca seguridad; para marcar un error pide mucha y descarta lo que tiene otra explicación.
+export const U = { bien: .16, nuevo: .3, mal: .62, junta: .75, acorde: .6 };
+const ARMON = [12, 19, 24, 28, 31, 34, 36];
+/** cuántas notas de un golpe hacen falta: una sola, ésa; dos, las dos; tres o más, el 60 % */
+export const hacenFalta = (n, ac) => ac ? Math.max(2, Math.ceil(n * .5)) : n <= 2 ? n : Math.ceil(n * U.acorde);
+export class Juez {
+  constructor() { this.rec = []; this.app = []; this.k = 0; }
+  /** la app hizo sonar p en el segundo t (reloj del audio, ya sumada la vuelta) */
+  sonoApp(p, t) { this.app.push([p, t]); if (this.app.length > 200) this.app.splice(0, 100); }
+  /** ¿hay otra explicación para una nota que no se esperaba? */
+  excusa(p, t, esp) {
+    for (const q of esp) { if (q === p) return 'esp'; if (ARMON.includes(p - q) || q - p === 12 || q - p === 19 || q - p === 24) return 'arm'; if (Math.abs(p - q) === 1 && false) return 'vec'; }
+    for (const [q, u] of this.rec) if (t - u < 3 && (q === p && t - u < .12 || t - u < 1.2 && ARMON.includes(p - q) || t - u < .15 && Math.abs(p - q) === 12)) return 'suena';
+    for (const [q, u] of this.app) if (Math.abs(t - u) < .16 && (q === p || ARMON.includes(p - q))) return 'app'; return null;
+  }
+  anota(p, t) { this.rec.push([p, t]); if (this.rec.length > 60) this.rec.shift(); }
+  // ---------- Espérame: un paso a la vez
+  espera(paso) { this.paso = paso; this.oidas = new Map(); this.mal = 0; this.pend = []; }
+  /** devuelve {listo} | {oida: p} | {mal: p} | null */
+  oye(e, sig) {
+    const P = this.paso; if (!P) return null; const esp = P.n.map(n => n.p), { p, x, t } = e; let q = null;
+    if (esp.includes(p)) { if (x >= U.bien) q = p; }
+    if (q !== null && this.oidas.has(q)) { this.anota(p, t); if (P.n.length > 1 && t - this.oidas.get(q) > U.junta) this.oidas.set(q, t); return null; }
+    if (q !== null) {
+      this.anota(p, t); this.oidas.set(q, t); for (const [z, u] of this.oidas) if (t - u > (P.ac ? 1.1 : U.junta * 1.6)) this.oidas.delete(z);
+      if (this.oidas.size >= hacenFalta(esp.length, P.ac)) return { listo: 1, oidas: new Set(this.oidas.keys()) }; return { oida: q };
+    }
+    if (P.ac) return x >= U.mal ? (this.anota(p, t), null) : null;
+    if (x >= U.mal && !this.excusa(p, t, esp)) { const r = this.rec.at(-1); this.anota(p, t); if (r && r[0] === p && t - r[1] < .25) return null; return { mal: p }; } return null;
+  }
+  // ---------- A tempo: cada nota en su momento
+  /** pasos con T = segundo en que deben sonar (reloj del audio). */
+  tempo(pasos, vent = .16) { this.tp = pasos.map((p, i) => ({ p, T: p.T, q: new Map(p.n.map(n => [n.p, null])), i, st: null })); this.v = vent; this.lista = []; this.extra = 0; this.difs = []; this.ini = 0; }
+  oyeT(e) {
+    const { p, x, t } = e; let m = null, d = 9; for (let i = this.ini; i < this.tp.length; i++) { const s = this.tp[i]; if (s.T - t > this.v + .02) break; if (s.st || !s.q.has(p) || s.q.get(p) !== null) continue; const k = Math.abs(t - s.T); if (k <= this.v && k < d) { m = s; d = k; } }
+    if (m && x >= U.bien) { m.q.set(p, t); this.difs.push(t - m.T); if (this.difs.length > 24) this.difs.shift(); this.anota(p, t); const o = [...m.q.values()].filter(v => v !== null).length; if (!m.ok && o >= hacenFalta(m.q.size, m.p.ac)) { m.ok = true; return { paso: m.p, ok: 1 }; } return { paso: m.p }; }
+    if (x >= U.mal + .1) { const esp = []; for (const s of this.tp) if (Math.abs(s.T - t) < .5) esp.push(...s.q.keys()); if (!this.excusa(p, t, esp)) { this.extra++; this.anota(p, t); return { mal: p }; } this.anota(p, t); } return null;
+  }
+  /** cierra los pasos que ya pasaron; devuelve los que quedaron mal */
+  cierra(t) { const o = []; while (this.ini < this.tp.length && this.tp[this.ini].T + this.v + .12 < t) { const s = this.tp[this.ini++]; s.st = s.ok ? 'ok' : 'mal'; if (!s.ok) o.push(s.p); } return o; }
+  get nota() { const h = this.tp.filter(s => s.st || s.ok), b = h.filter(s => s.ok).length; return { bien: b, total: h.length, extra: this.extra }; }
+  /** corrimiento parejo de quien toca (o de la latencia del aparato) */
+  get corre() { if (this.difs.length < 6) return 0; const s = [...this.difs].sort((a, b) => a - b); return s[s.length >> 1]; }
+}

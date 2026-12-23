@@ -1,0 +1,5 @@
+// Lo que se queda en el aparato: ajustes en localStorage y canciones propias en IndexedDB. Nada se sube.
+const P = 'eg.'; export const lee = (k, d) => { try { const v = localStorage.getItem(P + k); return v === null ? d : JSON.parse(v); } catch { return d; } }; export const pon = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch { } };
+let db; const abre = () => db ||= new Promise((ok, no) => { const r = indexedDB.open('eco-guitarra', 1); r.onupgradeneeded = () => r.result.createObjectStore('canciones', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => { db = null; no(r.error); }; });
+const pide = async (modo, f) => { const d = await abre(); return new Promise((ok, no) => { const t = d.transaction('canciones', modo), r = f(t.objectStore('canciones')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); };
+export const mias = () => pide('readonly', s => s.getAll()).catch(() => []), guarda = c => pide('readwrite', s => s.put(c)), borra = id => pide('readwrite', s => s.delete(id));
