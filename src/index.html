@@ -12,7 +12,7 @@
   <label class="sp"><span>{{velocidad}}</span> <input type="range" id="speed" min="10" max="120" step="5" aria-label="{{velocidad}}"><output id="speedO"></output></label>
   <button id="bMore" class="ic" aria-label="{{masOp}}" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h9.2a3 3 0 0 1 5.6 0H20v2h-1.2a3 3 0 0 1-5.6 0H4zM4 15.5h1.2a3 3 0 0 1 5.6 0H20v2h-9.2a3 3 0 0 1-5.6 0H4z"/></svg></button>
   <div id="more"><div class="seg sm" id="path" role="radiogroup" aria-label="{{camino}}"><button data-v="mel">{{melodia}}</button><button data-v="todo">{{completa}}</button><button data-v="aco">{{acordes}}</button></div>
-  <button id="bTune" class="chip">{{afinar}}</button><button id="bGuit" class="chip">{{miGuit}}</button><button id="bGuide" class="chip">{{musica}}</button><button id="bMet" class="chip">{{metro}}</button><button id="bCamb" class="chip">{{cambios}}</button><button id="bAuto" class="chip" title="{{aceleraT}}">{{acelera}}</button><button id="bFull" class="chip" hidden>{{pantalla}}</button></div>
+  <button id="bTune" class="chip">{{afinar}}</button><button id="bGuit" class="chip">{{miGuit}}</button><button id="bGuide" class="chip">{{musica}}</button><button id="bMet" class="chip">{{metro}}</button><button id="bPrac" class="chip">{{practicar}}</button><button id="bAuto" class="chip" title="{{aceleraT}}">{{acelera}}</button><button id="bFull" class="chip" hidden>{{pantalla}}</button></div>
 </div></div>
 <div id="mid"><div class="tl"><canvas id="mini"></canvas><button id="bLoop" class="chip" hidden>{{quitaRep}}</button></div>
 <div id="coach" hidden><small id="cPh"></small><b id="cDo"></b><span id="cInfo" role="status"></span><span id="cDots" aria-hidden="true"></span><span class="sp2"></span><button id="cBack" class="chip" aria-label="{{repFrase}}"><span>{{repFrase}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 5h2.2A5 5 0 1 0 12 7v3.2L7.2 6 12 1.8z"/></svg></button><button id="cNext" class="chip" aria-label="{{saltar}}"><span>{{saltar}}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14l10.4-7zM15.4 5H18v14h-2.6z"/></svg></button></div></div>
@@ -22,6 +22,7 @@
   <div class="row"><input type="search" id="find" placeholder="{{busca}}" aria-label="{{buscaL}}"></div>
   <div id="fil" class="row" role="radiogroup" aria-label="{{estilo}}"></div>
   <div id="inst" class="many" hidden><b>{{instala}}</b><span id="instT"></span><button id="bInst" class="pri" hidden>{{instalar}}</button></div>
+  <button id="bHoy" class="many"><b>{{ejHoy}}</b><span id="hoyS">{{ejHoyS}}</span></button>
   <button id="bCero" class="many"><b>{{cero}}</b><span>{{ceroS}}</span></button>
   <details id="impBox"><summary><b>{{agrega}}</b><span>{{agregaS}}</span></summary>
     <div class="row"><button id="iTab">{{aTab}}</button><button id="iAud">{{aAud}}</button><button id="iPes" hidden>{{aPest}}</button></div><p class="fine">{{aNota}}</p>
@@ -59,6 +60,24 @@
 <dialog id="dCamb"><div class="dh"><h2 tabindex="-1" autofocus>{{dCamb}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
   <div class="row"><label>{{cambDe}} <select id="kA"></select></label><label>{{cambA}} <select id="kB"></select></label></div><canvas id="kCv"></canvas>
   <div class="kn"><span><b id="kN">0</b><small>{{cambEst}}</small></span><span><b id="kT">60</b><small>s</small></span><span><b id="kM">–</b><small>{{cambMej}}</small></span></div><p id="kMsg" class="fine" role="status">{{cambN}}</p><div class="row"><button id="kGo" class="pri">{{cambVa}}</button></div></dialog>
+<dialog id="dPrac"><div class="dh"><h2 tabindex="-1" autofocus>{{practicar}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div class="row hoy"><h3>{{ejHoy}}</h3><span id="ejRacha"></span></div><div class="row" id="ejLargo" role="radiogroup" aria-label="{{ejHoy}}"></div><div id="ejPasos"></div><p id="ejFalta" class="fine" role="status"></p>
+  <h3>{{ejHerr}}</h3><div id="ejHerr" class="grid2"><button data-h="acor" class="big"><b>{{acT}}</b><small>{{acN}}</small></button><button data-h="tono" class="big"><b>{{toTi}}</b><small>{{toTn}}</small></button><button data-h="notas" class="big"><b>{{ejNotas}}</b><small>{{ejNotasN}}</small></button><button data-h="oido" class="big"><b>{{ejOido}}</b><small>{{ejOidoN}}</small></button><button data-h="camb" class="big"><b>{{cambios}}</b><small>{{ejCambN}}</small></button></div></dialog>
+
+<dialog id="dAcor"><div class="dh"><h2 tabindex="-1" autofocus>{{acT}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div class="row"><label>{{acorde}} <select id="acR" aria-label="{{acRaiz}}"></select><select id="acQ" aria-label="{{acTipo}}"></select></label><button id="acE" class="pri">{{acEnt}}</button></div><div id="acF"></div><div id="acS" class="row"></div>
+  <div class="row"><h3>{{acNot}}</h3><div id="acG" class="row" role="radiogroup" aria-label="{{acNot}}"></div></div><div id="acL"></div><canvas id="acM" class="mas"></canvas></dialog>
+
+<dialog id="dNotas"><div class="dh"><h2 tabindex="-1" autofocus id="enT"></h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <div class="row"><label id="enSel">{{acorde}} <select id="enAc"></select></label><div id="enNiv" class="row" role="radiogroup" aria-label="{{nivel}}"></div><label class="ck" id="enCi"><input type="checkbox" id="enCie"> {{enCiego}}</label></div>
+  <div class="test"><div id="enQ" role="status"></div><div id="enOi" role="status"></div></div><canvas id="enCv" class="mas"></canvas>
+  <div class="row"><button id="enGo" class="pri"></button><button id="enRep">{{enRep}}</button><progress id="enP" max="1" value="0"></progress><span id="enS"></span></div><p id="enM" class="fine"></p></dialog>
+
+<dialog id="dTono"><div class="dh"><h2 tabindex="-1" autofocus>{{toTi}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
+  <p class="fine">{{toAyu}}</p><div class="row"><button id="toOye" class="pri"></button><button id="toB1">{{toB1}}</button><button id="toB">{{toB}}</button></div><p id="toL" role="status"></p><div id="toC" role="group" aria-label="{{notas}}"></div><canvas id="toM" class="mas"></canvas>
+  <div id="toR"><p id="toJ" class="fine"></p><h3>{{toPue}}</h3><div id="toT" role="radiogroup" aria-label="{{toPue}}"></div><p id="toP" class="fine"></p>
+  <div class="row"><h3>{{toAc}}</h3><button id="toS" class="chip">{{toSep}}</button></div><div id="toA"></div><p class="fine">{{toUsa}}</p><div id="toD" hidden><canvas id="toDc"></canvas><div><b id="toDt"></b><span id="toDn"></span><button id="toDa">{{toMas}}</button></div></div>
+  <h3>{{toEs}}</h3><div id="toE" class="row" role="radiogroup" aria-label="{{toEs}}"></div><p id="toN"></p></div></dialog>
 <script type="module" src="{{base}}app.js"></script>
 <!-- Eco Guitarra. Código en https://github.com/Aredown/eco-guitarra. Partituras de Mutopia Project; créditos en «Créditos y licencias» y en CREDITOS.md -->
 </body></html>

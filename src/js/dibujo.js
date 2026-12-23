@@ -7,7 +7,7 @@ const caja = (g, x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); g.beginPath(
 const txt = (g, s, x, y, t, c, al = 'center', p = 600) => { g.font = `${p} ${t}px ${FU}`; g.textAlign = al; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x, y); };
 /** diagrama de acorde. oidas: conjunto de cuerdas que sí sonaron (o null) */
 export function diagrama(g, x, y, w, h, f, { zurdo, titulo, oidas, tenue } = {}) {
-  if (!f) return; g.save(); g.globalAlpha = tenue ? .62 : 1; const tt = Math.min(26, h * .15); if (titulo) txt(g, nombre(f.n, L), x + w / 2, y + tt * .55, tt, C.tx, 'center', 700);
+  if (!f || w < 40 || h < 40) return; g.save(); g.globalAlpha = tenue ? .62 : 1; const tt = Math.min(26, h * .15); if (titulo) txt(g, nombre(f.n, L), x + w / 2, y + tt * .55, tt, C.tx, 'center', 700);
   const pis = f.f.filter(v => v > 0), mn = Math.min(...pis, 99), mx = Math.max(...pis, 0), base = mx <= 4 ? 1 : mn, nf = Math.max(4, mx - base + 1), top = y + (titulo ? tt * 1.25 : 0) + h * .085, al = y + h - top - 4, an = Math.min(w * .74, al * .92), sx = an / 5, x0 = x + (w - an) / 2, fy = al / nf, X = s => x0 + (zurdo ? 5 - s : s) * sx, r = Math.min(sx * .45, fy * .4);
   g.lineCap = 'round'; for (let s = 0; s < 6; s++) { g.strokeStyle = f.f[s] < 0 ? '#4a5163' : '#8f97a9'; g.lineWidth = 2.4 - s * .24; g.beginPath(); g.moveTo(X(s), top); g.lineTo(X(s), top + al); g.stroke(); }
   for (let k = 0; k <= nf; k++) { g.strokeStyle = k || base > 1 ? '#565e71' : '#d8d3c4'; g.lineWidth = k || base > 1 ? 1.2 : 4; g.beginPath(); g.moveTo(x0, top + k * fy); g.lineTo(x0 + an, top + k * fy); g.stroke(); }
