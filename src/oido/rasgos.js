@@ -35,6 +35,8 @@ const PISO = 10 ** -3.7, DEC = Math.exp(-HOP / SR / 2.5);
 export class Rasgos {
   /** norma 2: el volumen con que se compara todo incluye el eco calculado; así un resto de eco se ve chiquito y no como si fuera una guitarra */
   constructor(norma = 1) { this.norma = norma; this.A = new Espectro(L1, N1, .8); this.B = new Espectro(L2, N2, .6); this.R = new Espectro(L1, N1, .8); this.f3 = banco(3, N1); this.f1 = banco(1, N2); this.fr = banco(1, N1); this.x = new Float32Array(L1); this.r = new Float32Array(L1); this.c = PISO; this.out = new Float32Array(C); this.hayRef = 0; }
+  /** cuántos dB está la nota p, ya limpia, por encima del eco calculado en sus mismos armónicos; null si la app no suena */
+  sobre(p) { if (!this.hayRef) return null; const o = this.out; let a = 0, b = 0; for (const h of [0, 12, 19]) { const k = p + h - B0; if (k < 0 || k >= NS) continue; const x = Math.max(o[3 * k], o[3 * k + 1], o[3 * k + 2]), y = o[NS * 4 + k]; a += 10 ** (6 * (x - 1)); b += 10 ** (6 * (y - 1)); } return b < 1e-5 ? null : 10 * Math.log10(a / b); }
   /** x: 256 muestras nuevas (sin eco); r: 256 muestras de lo que llega de las bocinas, o null */
   paso(x, r) {
     this.x.copyWithin(0, HOP); this.x.set(x, L1 - HOP); this.r.copyWithin(0, HOP); if (r) { this.r.set(r, L1 - HOP); this.hayRef = 9; } else { this.r.fill(0, L1 - HOP); if (this.hayRef) this.hayRef--; }

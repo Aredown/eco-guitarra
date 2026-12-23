@@ -12,7 +12,7 @@ export class Oido {
   cuadro(x, r) {
     let e = x, y = null; if (!this.audifonos) { this.eco.paso(x, r); if (this.eco.hay) { e = this.eco.e; y = this.eco.y; } }
     const k = this.k++, F = this.ras.paso(e, y), pr = this.red.paso(F), ev = this.pic.paso(pr); let s = 0; for (const v of e) s += v * v; const vol = Math.sqrt(s / HOP); this.alto = Math.max(this.alto * .995, vol);
-    if (ev.length && k > 45) /* al abrir el micrófono todo parece un ataque */ this.avisa({ q: 'n', n: ev.map(z => ({ p: z.p, x: z.x, t: this.t0 + z.k * DT, sube: z.sube })), vol });
+    if (ev.length && k > 45) /* al abrir el micrófono todo parece un ataque */ this.avisa({ q: 'n', n: ev.map(z => ({ p: z.p, x: z.x, t: this.t0 + z.k * DT, sube: z.sube, r: this.ras.sobre(z.p) })), vol });
     if (this.afinando) { this.tono.mete(e); if (k % 3 === 0) this.avisa({ q: 'a', a: this.tono.mide(), vol }); }
     if (k % 6 === 0) this.avisa({ q: 'v', vol, d: this.eco.retraso, erle: this.eco.erle, eco: this.eco.hay, t: this.t0 + k * DT });
   }
