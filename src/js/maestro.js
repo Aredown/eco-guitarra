@@ -29,18 +29,18 @@ export class Maestro {
   escuchar() { return this.toca(async g => { do { const [a, b] = this.rep || this.tramo(); await this.corre(g, this.rep ? a : a, b, { mia: .9, acomp: .7 }); } while (this.rep); this.pos = 0; this.i = this.sig(0); }); }
   // ---------- Espérame: no avanza hasta que toque bien
   async espero(g, a, b) {
-    const P = this.k.pasos.filter(p => p.t >= a - .02 && p.t < b - .02), J = this.juez = new Juez(), S = this.son; let mal = 0; this.reloj = null; for (const p of P) this.est.delete(p.i); this.oidas = null;
+    const P = this.k.pasos.filter(p => p.t >= a - .02 && p.t < b - .02), J = this.juez = new Juez(), S = this.son; let mal = 0; this.tapa = 0; this.reloj = null; for (const p of P) this.est.delete(p.i); this.oidas = null;
     for (let k = 0; k < P.length; k++) {
       const p = P[k], sg = P[k + 1]; this.i = p.i; J.espera(p); this.oidas = new Set(); this.pos = Math.max(this.pos, Math.min(this.pos, p.t)); let err = 0, desde = S.t, ayuda = 0, av = 0; this.late = true; this.ultimo ??= S.t;
       await new Promise((ok, no) => { const cola = this.cola || []; this.cola = []; let iv; const fin = f => { clearInterval(iv); this.oyeE = null; this.suelta = null; f(); }; this.suelta = () => fin(() => no(CORTE));
-        this.oyeE = e => { this.ultimo = S.t; const r = J.oye(e); if (!r) return; if (r.oida || r.listo) { this.oidas = new Set(J.oidas.keys()); this.ui.destello(e.p, true); } if (r.listo) return fin(ok); if (r.mal) { err++; this.ui.destello(r.mal, false); this.ui.equivoco(r.mal, p); } };
+        this.oyeE = e => { this.ultimo = S.t; if (e.t < (this.tapa || 0)) return; const r = J.oye(e); if (!r) return; if (r.oida || r.listo) { this.oidas = new Set(J.oidas.keys()); this.ui.destello(e.p, true, p.n.find(n => n.p === e.p)); } if (r.listo) { this.tapa = p.ac ? e.t + .26 : p.n.length > 1 ? e.t + .1 : 0; /* lo que falta del mismo golpe no cuenta para el que sigue */ return fin(ok); } if (r.mal) { err++; this.ui.destello(r.mal, false); this.ui.equivoco(r.mal, p); } };
         iv = setInterval(() => { const q = S.t - desde; if (this.mic.vol > .006) this.ultimo = S.t; if (!ayuda && q > 4.5 || ayuda && S.t - ayuda > 7) { ayuda = S.t; p.n.forEach((n, j) => { S.nota(n.p, S.t + .02 + j * .02, 1.4, .55, n.s); J.sonoApp(n.p, S.t + .02 + this.mic.vuelta); }); this.ui.pista(p); } if (S.t - this.ultimo > 13 && !av) { av = 1; this.ui.sordo(); } }, 60);
         for (const e of cola) if (this.oyeE) this.oyeE(e);
       });
       this.viva(g); this.late = false; this.est.set(p.i, err ? 'mal' : 'ok'); if (err || ayuda) mal++; this.ui.avanza?.();
       // suena lo que no le toca a la persona y la tablatura camina hasta la nota que sigue
       const t1 = sg ? sg.t : b, r = this.rate, T0 = S.t; if (this.guia) for (const n of this.k.acomp) if (n.t >= p.t - .02 && n.t < t1 - .02) { const w = T0 + (n.t - p.t) / r; S.nota(n.p, w, Math.min(n.d, 6) / r, this.gvol, n.s != null ? n.s + 10 : -1); J.sonoApp(n.p, w + this.mic.vuelta); }
-      const d0 = p.t, camina = async () => { this.cola = []; const lim = sg ? (t1 - d0) / r : Math.min(.7, (t1 - d0) / r); this.oyeE = sg ? e => { if (sg.n.some(n => n.p === e.p) && S.t - T0 > .05) this.cola.push(e); } : null; while (S.t - T0 < lim) { this.viva(g); this.pos = Math.min(t1, d0 + (S.t - T0) * r); if (this.cola.length) { const ob = (t1 - this.pos) / Math.max(.05, .12); let u = S.t; while (this.pos < t1) { this.viva(g); await espera(16); this.pos = Math.min(t1, this.pos + ob * (S.t - u)); u = S.t; } break; } await espera(16); } this.pos = t1; }; await camina();
+      const d0 = p.t, camina = async () => { this.cola = []; const lim = sg ? (t1 - d0) / r : Math.min(.7, (t1 - d0) / r); this.oyeE = sg ? e => { if (e.t >= (this.tapa || 0) && sg.n.some(n => n.p === e.p) && S.t - T0 > .05) this.cola.push(e); } : null; while (S.t - T0 < lim) { this.viva(g); this.pos = Math.min(t1, d0 + (S.t - T0) * r); if (this.cola.length) { const ob = (t1 - this.pos) / Math.max(.05, .12); let u = S.t; while (this.pos < t1) { this.viva(g); await espera(16); this.pos = Math.min(t1, this.pos + ob * (S.t - u)); u = S.t; } break; } await espera(16); } this.pos = t1; }; await camina();
     }
     this.oyeE = null; this.juez = null; this.oidas = null; return { mal, total: P.length, pct: P.length ? Math.round(100 * (1 - mal / P.length)) : 100 };
   }
@@ -48,7 +48,7 @@ export class Maestro {
   async conMusica(g, a, b, cuenta) {
     const P = this.k.pasos.filter(p => p.t >= a - .02 && p.t < b - .02), J = this.juez = new Juez(), S = this.son, r = this.rate, sig = this.c.sig, pul = sig[1] === 8 && sig[0] % 3 === 0 ? 1.5 : 4 / sig[1]; for (const p of P) this.est.delete(p.i);
     const t0 = S.t + .12 + cuenta * pul / r, vu = this.mic.vuelta + this.adj; J.tempo(P.map(p => ({ ...p, T: t0 + (p.t - a) / r + vu })), Math.min(.2, Math.max(.13, .22 / Math.max(.6, r / 2))));
-    this.oyeE = e => { const q = J.oyeT(e); if (!q) return; if (q.ok) { this.est.set(q.paso.i, 'ok'); } if (q.mal) this.ui.destello(q.mal, false); else this.ui.destello(e.p, true); }; const rev = setInterval(() => { for (const p of J.cierra(S.t)) this.est.set(p.i, 'mal'); this.ui.marca?.(J.nota); }, 60);
+    this.oyeE = e => { const q = J.oyeT(e); if (!q) return; if (q.ok) { this.est.set(q.paso.i, 'ok'); } if (q.mal) this.ui.destello(q.mal, false); else this.ui.destello(e.p, true, q.paso?.n.find(n => n.p === e.p)); }; const rev = setInterval(() => { for (const p of J.cierra(S.t)) this.est.set(p.i, 'mal'); this.ui.marca?.(J.nota); }, 60);
     try { await this.corre(g, a, b, { mia: this.guia ? this.gvol * .55 : 0, acomp: this.guia ? this.gvol : 0, cuenta, met: this.met || !this.guia, cola: .3 + vu + J.v }); } finally { clearInterval(rev); this.oyeE = null; }
     for (const p of J.cierra(1e9)) this.est.set(p.i, 'mal'); const n = J.nota, c = J.corre; if (n.bien >= 6 && Math.abs(c) < .15) this.adj = Math.max(-.15, Math.min(.15, this.adj + c * .6)); this.juez = null; const pct = n.total ? Math.round(100 * n.bien / (n.total + Math.max(0, n.extra - n.total * .1) * .4)) : 0; return { ...n, pct };
   }

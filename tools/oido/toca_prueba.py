@@ -24,10 +24,11 @@ for i, q in enumerate(L):
     if q['boc']:
         z, _ = (TODAS if app == 'emily' else F).toca([[t, s, p, 3, d] for t, s, p, d in q['app']], app, rnd, n, afin=0, simpatia=False); ref = (z / (np.abs(z).max() + 1e-6) * .5).astype(np.float32)
         ret = rnd.uniform(.05, .28); q['retraso'] = ret; m = int(ret * SR); b, a = butter(2, rnd.uniform(180, 420) / 8000, 'high'); e = lfilter(b, a, ref); e = fftconvolve(e, eq(n, rs, 7))[32:n + 32]; e = np.pad(e, (0, n - len(e))); s = rnd.uniform(0, 1.5); e = np.tanh(e * s) / s if s > .05 else e
-        e = fftconvolve(e, cuarto(rs, rnd.uniform(.15, .5), rnd.uniform(.08, .4)))[:n]; e = e / (np.abs(e).max() + 1e-6) * 10 ** (rnd.uniform(-16, 0) / 20); y = y.copy(); y[m:] += e[:n - m]
+        e = fftconvolve(e, cuarto(rs, rnd.uniform(.15, .5), rnd.uniform(.08, .4)))[:n]; e = e / (np.abs(e).max() + 1e-6) * 10 ** (rnd.uniform(-16, 0) / 20); y = y.copy(); y[m:] += e[:n - m]; eco = np.zeros(n, np.float32); eco[m:] = e[:n - m]
     if q['ruido']: # ruido de cuarto a 14-26 dB por debajo, voces, golpes, rechinidos
         F2 = F.ruidos(n, rnd, rs); r = F2 / (np.sqrt((F2 ** 2).mean()) + 1e-9); y = y + F2 + r * np.sqrt((y ** 2).mean()) * 10 ** (-rnd.uniform(14, 26) / 20)
     else: y = y + rs.standard_normal(n) * 10 ** (-62 / 20)
-    y = y / np.abs(y).max() * 10 ** (rnd.uniform(-26, -4) / 20) if q['boc'] < 2 else y * .3
+    g0 = 10 ** (rnd.uniform(-26, -4) / 20) / np.abs(y).max() if q['boc'] < 2 else .3; y = y * g0
     for s, x in (('m', y), ('r', ref)): resample_poly(x, 3, 1).astype(np.float32).tofile(f'{O}/{i}{s}.f32')
+    if q['boc']: resample_poly(eco * g0, 3, 1).astype(np.float32).tofile(f'{O}/{i}e.f32')      # solo el eco, para medir cuánto se quita
     q['guitarra'] = g; q['suena_app'] = app if q['boc'] else None; json.dump(q, open(f'{O}/{i}.json', 'w'))

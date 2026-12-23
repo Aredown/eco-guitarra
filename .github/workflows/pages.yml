@@ -1,4 +1,6 @@
-# Arma la app y la publica en GitHub Pages cada vez que cambia main
+# Arma la app, la revisa y la publica en GitHub Pages cada vez que cambia main.
+# Antes de la primera vez hay que activar Pages: Settings > Pages > Source: GitHub Actions.
+# Si falló por eso, basta con volver a correrlo (Re-run jobs) después de activarlo.
 name: Publicar
 
 on:
@@ -11,6 +13,7 @@ permissions:
   pages: write
   id-token: write
 
+# si llegan dos cambios seguidos, espera a que termine el primero
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -21,6 +24,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,10 +32,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # arma dist/
       - run: node tools/construye.mjs
+      # que no falte ningún archivo y que nada se pida a otros sitios
+      - run: node pruebas/publica.mjs
       - uses: actions/configure-pages@v5
+      # el nombre lleva el número de intento: así, al volver a correrlo, no choca con lo que subió el intento anterior
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

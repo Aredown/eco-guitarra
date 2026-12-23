@@ -33,11 +33,11 @@ export class Juez {
   /** pasos con T = segundo en que deben sonar (reloj del audio). */
   tempo(pasos, vent = .16) { this.tp = pasos.map((p, i) => ({ p, T: p.T, q: new Map(p.n.map(n => [n.p, null])), i, st: null })); this.v = vent; this.lista = []; this.extra = 0; this.difs = []; this.ini = 0; }
   oyeT(e) {
-    const { p, x, t } = e; let m = null, d = 9; for (let i = this.ini; i < this.tp.length; i++) { const s = this.tp[i]; if (s.T - t > this.v + .02) break; if (s.st || !s.q.has(p) || s.q.get(p) !== null) continue; const k = Math.abs(t - s.T); if (k <= this.v && k < d) { m = s; d = k; } }
-    if (m && x >= U.bien) { m.q.set(p, t); this.difs.push(t - m.T); if (this.difs.length > 24) this.difs.shift(); this.anota(p, t); const o = [...m.q.values()].filter(v => v !== null).length; if (!m.ok && o >= hacenFalta(m.q.size, m.p.ac)) { m.ok = true; return { paso: m.p, ok: 1 }; } return { paso: m.p }; }
+    const { p, x, t } = e; let m = null, d = 9; for (let i = Math.max(0, this.ini - 16); i < this.tp.length; i++) { const s = this.tp[i]; if (s.T - t > this.v + .02) break; if (s.st === 'ok' || !s.q.has(p) || s.q.get(p) !== null) continue; const k = Math.abs(t - s.T); if (k <= this.v && k < d) { m = s; d = k; } }
+    if (m && x >= U.bien) { m.q.set(p, t); this.difs.push(t - m.T); if (this.difs.length > 24) this.difs.shift(); this.anota(p, t); const o = [...m.q.values()].filter(v => v !== null).length; if (!m.ok && o >= hacenFalta(m.q.size, m.p.ac)) { m.ok = true; if (m.st) m.st = 'ok'; return { paso: m.p, ok: 1 }; } return { paso: m.p }; }
     if (x >= U.mal + .1) { const esp = []; for (const s of this.tp) if (Math.abs(s.T - t) < .5) esp.push(...s.q.keys()); if (!this.excusa(p, t, esp)) { this.extra++; this.anota(p, t); return { mal: p }; } this.anota(p, t); } return null;
   }
-  /** cierra los pasos que ya pasaron; devuelve los que quedaron mal */
+  /** cierra los pasos que ya pasaron; devuelve los que quedaron mal. Si el teléfono va atrasado y la nota llega después, oyeT la vuelve a abrir: cuenta cuándo se tocó, no cuándo llegó */
   cierra(t) { const o = []; while (this.ini < this.tp.length && this.tp[this.ini].T + this.v + .12 < t) { const s = this.tp[this.ini++]; s.st = s.ok ? 'ok' : 'mal'; if (!s.ok) o.push(s.p); } return o; }
   get nota() { const h = this.tp.filter(s => s.st || s.ok), b = h.filter(s => s.ok).length; return { bien: b, total: h.length, extra: this.extra }; }
   /** corrimiento parejo de quien toca (o de la latencia del aparato) */

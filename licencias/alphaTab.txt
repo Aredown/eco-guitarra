@@ -1,0 +1,23 @@
+alphaTab 1.9.0
+Copyright (c) 2025, Daniel Kuschny and Contributors, All rights reserved.
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. The full text is in MPL-2.0.txt, next to this file, and at
+https://mozilla.org/MPL/2.0/
+
+Eco Guitarra uses the parts of alphaTab that read Guitar Pro files. They are
+in src/js/importa-alfatab.js and in the published app. The code is unchanged:
+it is only trimmed to the needed classes and minified, with
+pruebas/importa-recorta.mjs.
+
+Where the source code is (MPL-2.0, section 3.2):
+https://github.com/CoderLine/alphaTab  (version 1.9.0)
+https://www.npmjs.com/package/@coderline/alphatab/v/1.9.0
+
+---
+
+Eco Guitarra usa las partes de alphaTab que leen archivos de Guitar Pro.
+Están en src/js/importa-alfatab.js y en la app publicada. El código no tiene
+cambios: solo se recorta a las clases que hacen falta y se comprime, con
+pruebas/importa-recorta.mjs. El código fuente completo está en los enlaces de
+arriba y la licencia, en MPL-2.0.txt.

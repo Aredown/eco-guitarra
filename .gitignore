@@ -1,3 +1,10 @@
+# lo que se vuelve a armar
 node_modules/
 dist/
+# temporales
 *.tmp
+*.log
+*~
+.DS_Store
+__pycache__/
+*.pyc
