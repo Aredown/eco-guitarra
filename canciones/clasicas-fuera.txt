@@ -8,12 +8,13 @@ BeethovenLv_O67_sym5-1-guitar-duo_sym5-1-guitar-duo: arreglo muy largo y poco gu
 BoismortierJBd_O52_Premier_Balet_de_Village_Premier_Balet_de_Village-lys_common_mutopia-header.: no es para guitarra sola
 BrownCJ_lullaby_lullaby: autor vivo o de fecha desconocida
 BurnsD_two-duo_two-duo: autor vivo o de fecha desconocida
+CarcassiM_O59_CarcassiMethodPreludes_CarcassiMethodPreludes 17: no es otra pieza: es la partitura de MIDI con todas las anteriores pegadas
 CarcassiM_O59_TwoMinorPreludes_TwoMinorPreludes: repetida: son los preludios 2 y 4 del Método op. 59
 FaureG_O78_faure-sicilienne-guitare-doigtee_faure-sicilienne-guitare-doigtee: la transcripción es de Ludovic Alexandre Morin, que no es quien dio la licencia: no consta permiso
 FosterSC_oldfolks_oldfolks: arreglo de W. L. Hayden (1881) sin fecha de muerte comprobada
 GershwinG_rialto_ripples_rialto_ripples-lys_rialto_ripples-music: Gershwin murió en 1937
 GiulianiM_O15_giuliani-op15_giuliani-op15-lys_giuliani-op15: muy larga (3018 notas, 731 s)
-HoretzkyF_horetzky10_horetzky10: sin título en el catálogo
+HoretzkyF_horetzky10_horetzky10: la partitura la llama «Untitled»: no hay título que mostrar
 JolyD_JolyD_Tyrolienne_JolyD_Tyrolienne: no consta cuándo murió D. Joly (guitarrista del siglo XIX): se deja fuera por prudencia
 LoeilletJB_Op2No12_Op2No12-lys_common_mutopia-header.: no es para guitarra sola
 LutkinPC_TheLordBlessYou_guitar-duo_guitar-duo: Lutkin murió en 1931
@@ -23,6 +24,7 @@ MozartWA_KV265_guitar-duo-varV_guitar-duo-varV: repetida: está dentro de la ver
 OlsonJJ_recuerdos-luna_recuerdos-luna: autor vivo o de fecha desconocida
 PapezikR_forsting_forsting: autor vivo o de fecha desconocida
 PapezikR_twelvetone_twelvetone: autor vivo o de fecha desconocida
+SorF_O1_sor_op_1_6_sor_op_1_6: pide subir la sexta a Fa (lo dice la hoja), afinación que la app no tiene; tampoco trae tempo
 SorF_O22_grande-sonate_grande-sonate-lys_header.: partitura repartida en varios archivos que no se puede extraer sola
 SorF_O35_sorf_op35_no12_sorf_op35_no12: pide subir la sexta a Fa, afinación que la app no tiene
 SorF_guitar-skole-no-02_guitar-skole-no-02-lys_guitar-skole-no-02: repetida: es casi igual al Estudio op. 35 n.º 1 de Sor
@@ -78,7 +80,6 @@ GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 1: sirve, pero ya ha
 GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 4: sirve, pero ya hay 200 (queda de reserva)
 GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 5: sirve, pero ya hay 200 (queda de reserva)
 GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 6: sirve, pero ya hay 200 (queda de reserva)
-GiulianiM_O50_giuliani-op50n14_giuliani-op50n14: sirve, pero ya hay 200 (queda de reserva)
 GiulianiM_O50_giuliani-op50n15_giuliani-op50n15: sirve, pero ya hay 200 (queda de reserva)
 GiulianiM_O50_giuliani-op50n16_giuliani-op50n16: sirve, pero ya hay 200 (queda de reserva)
 GiulianiM_O50_giuliani-op50n17_giuliani-op50n17: sirve, pero ya hay 200 (queda de reserva)
