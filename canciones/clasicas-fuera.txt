@@ -1,20 +1,192 @@
-BachJS_BWV988_bwv-988-guitar_bwv-988-guitar-lys_mutopia-header.: sin notas
-BachJS_BWV997_Bach_Preludio_BWV997_Bach_Preludio_BWV997: repetida
-BeethovenLv_O67_sym5-1-guitar-duo_sym5-1-guitar-duo: repetida
-BoismortierJBd_O52_Premier_Balet_de_Village_Premier_Balet_de_Village-lys_common_mutopia-header.: autor
-BrownCJ_lullaby_lullaby: autor
-BurnsD_two-duo_two-duo: autor
-CarcassiM_O59_TwoMinorPreludes_TwoMinorPreludes: repetida
-GershwinG_rialto_ripples_rialto_ripples-lys_rialto_ripples-music: autor
-LoeilletJB_Op2No12_Op2No12-lys_common_mutopia-header.: autor
-LutkinPC_TheLordBlessYou_guitar-duo_guitar-duo: autor
-MozartWA_KV265_guitar-duo-varV_guitar-duo-varV: repetida
-OlsonJJ_recuerdos-luna_recuerdos-luna: autor
-PapezikR_forsting_forsting: autor
-PapezikR_twelvetone_twelvetone: autor
-SorF_O22_grande-sonate_grande-sonate-lys_header.: sin notas
-TarregaF_recuerdos_recuerdos-lys_recuerdos-let: repetida
-WorrallH_SpanishFandango1882_SpanishFandango1882: autor
-GiulianiM_O15_giuliani-op15_giuliani-op15-lys_giuliani-op15 0: difícil de digitar o tamaño (2598, 0.001)
-MatiegkaWT_Matiegka5_Matiegka5 0: difícil de digitar o tamaño (2676, 0.000)
-VidalPA_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes 0: difícil de digitar o tamaño (2719, 0.000)
+Partituras de guitarra de Mutopia que no están en clasicas.json y por qué.
+
+BachJS_BWV1087_bwv-1087-04-g_bwv-1087-04-g: repetida: usa la misma melodía que el canon n.º 1
+BachJS_BWV988_bwv-988-guitar_bwv-988-guitar-lys_mutopia-header.: partitura repartida en varios archivos que no se puede extraer sola
+BachJS_BWV997_Bach_Preludio_BWV997_Bach_Preludio_BWV997: repetida: es el mismo preludio de bwv997-01
+BeethovenLv_O27_moonlight-guitar-duo_moonlight-guitar-duo: repetida: es el mismo movimiento que Claro de luna en el arreglo de Tárrega
+BeethovenLv_O67_sym5-1-guitar-duo_sym5-1-guitar-duo: arreglo muy largo y poco guitarrístico
+BoismortierJBd_O52_Premier_Balet_de_Village_Premier_Balet_de_Village-lys_common_mutopia-header.: no es para guitarra sola
+BrownCJ_lullaby_lullaby: autor vivo o de fecha desconocida
+BurnsD_two-duo_two-duo: autor vivo o de fecha desconocida
+CarcassiM_O59_TwoMinorPreludes_TwoMinorPreludes: repetida: son los preludios 2 y 4 del Método op. 59
+FaureG_O78_faure-sicilienne-guitare-doigtee_faure-sicilienne-guitare-doigtee: la transcripción es de Ludovic Alexandre Morin, que no es quien dio la licencia: no consta permiso
+FosterSC_oldfolks_oldfolks: arreglo de W. L. Hayden (1881) sin fecha de muerte comprobada
+GershwinG_rialto_ripples_rialto_ripples-lys_rialto_ripples-music: Gershwin murió en 1937
+GiulianiM_O15_giuliani-op15_giuliani-op15-lys_giuliani-op15: muy larga (3018 notas, 731 s)
+HoretzkyF_horetzky10_horetzky10: sin título en el catálogo
+JolyD_JolyD_Tyrolienne_JolyD_Tyrolienne: no consta cuándo murió D. Joly (guitarrista del siglo XIX): se deja fuera por prudencia
+LoeilletJB_Op2No12_Op2No12-lys_common_mutopia-header.: no es para guitarra sola
+LutkinPC_TheLordBlessYou_guitar-duo_guitar-duo: Lutkin murió en 1931
+MatiegkaWT_Matiegka4_Matiegka4: muy larga (2246 notas, 531 s)
+MatiegkaWT_Matiegka5_Matiegka5: muy larga (2672 notas, 515 s)
+MozartWA_KV265_guitar-duo-varV_guitar-duo-varV: repetida: está dentro de la versión completa
+OlsonJJ_recuerdos-luna_recuerdos-luna: autor vivo o de fecha desconocida
+PapezikR_forsting_forsting: autor vivo o de fecha desconocida
+PapezikR_twelvetone_twelvetone: autor vivo o de fecha desconocida
+SorF_O22_grande-sonate_grande-sonate-lys_header.: partitura repartida en varios archivos que no se puede extraer sola
+SorF_O35_sorf_op35_no12_sorf_op35_no12: pide subir la sexta a Fa, afinación que la app no tiene
+SorF_guitar-skole-no-02_guitar-skole-no-02-lys_guitar-skole-no-02: repetida: es casi igual al Estudio op. 35 n.º 1 de Sor
+TarregaF_adelita-duo_adelita-duo: repetida: mismas notas que Adelita
+TarregaF_recuerdos_recuerdos-lys_recuerdos-let: repetida: solo cambia el tamaño de la hoja
+Traditional_RedAppleRag_RedAppleRag: Mutopia la da por tradicional, pero es de Arthur Smith (murió en 1971): no es de dominio público
+VidalPA_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes_boije_835_Vidal_Paul_Air_Des_Folies_DEspagnes: Mutopia la da a Paul Antoine Vidal, que murió en 1931; además pasa de 2700 notas
+WorrallH_SpanishFandango1882_SpanishFandango1882: pieza de salón en afinación abierta, no sirve en afinación normal
+AguadoD_O11_aguado-op11n04_aguado-op11n04: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O11_aguado-op11n05_aguado-op11n05: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O11_aguado-op11n06_aguado-op11n06: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O11_aguado-op11n07_aguado-op11n07: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O3_aguado-op03n01_aguado-op03n01: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O3_aguado-op03n02_aguado-op03n02: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O3_aguado-op03n03_aguado-op03n03: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O3_aguado-op03n04_aguado-op03n04: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_O3_aguado-op03n08_aguado-op03n08: sirve, pero ya hay 200 (queda de reserva)
+AguadoD_g-major-allegro_g-major-allegro: sirve, pero ya hay 200 (queda de reserva)
+BachJS_BWV1087_bwv-1087-01-g_bwv-1087-01-g: sirve, pero ya hay 200 (queda de reserva)
+BachJS_BWV1087_bwv-1087-02-g_bwv-1087-02-g: sirve, pero ya hay 200 (queda de reserva)
+BachJS_BWV1087_bwv-1087-03-g_bwv-1087-03-g: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O26_carcassi-op26-01_carcassi-op26-01: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O26_carcassi-op26-02_carcassi-op26-02: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O26_carcassi-op26-03_carcassi-op26-03: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O59_CarcassiMethodPreludes_CarcassiMethodPreludes 14: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O59_CarcassiMethodPreludes_CarcassiMethodPreludes 15: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O59_CarcassiMethodPreludes_CarcassiMethodPreludes 7: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O60_carcassi-op60-18_carcassi-op60-18: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O60_carcassi-op60-19_carcassi-op60-19: sirve, pero ya hay 200 (queda de reserva)
+CarcassiM_O60_carcassi-op60-21_carcassi-op60-21: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No10_GiulianiOp100No10: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No11_GiulianiOp100No11: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No12_GiulianiOp100No12: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No16_GiulianiOp100No16: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No17_GiulianiOp100No17: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No18_GiulianiOp100No18: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No19_GiulianiOp100No19: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No20_GiulianiOp100No20: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No21_GiulianiOp100No21: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No22_GiulianiOp100No22: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No23_GiulianiOp100No23: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No24_GiulianiOp100No24: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No4_GiulianiOp100No4: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No5_GiulianiOp100No5: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No6_GiulianiOp100No6: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No7_GiulianiOp100No7: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No8_GiulianiOp100No8: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O100_GiulianiOp100No9_GiulianiOp100No9: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O127_giuliani_op127_1_giuliani_op127_1-lys_giuliani_op127_1_guitar: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O1_giuliani-op1n10_giuliani-op1n10: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 1: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 4: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 5: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O38_SixVariations_SixVariations-lys_SixVariations 6: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n14_giuliani-op50n14: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n15_giuliani-op50n15: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n16_giuliani-op50n16: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n17_giuliani-op50n17: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n18_giuliani-op50n18: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n19_giuliani-op50n19: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n20_giuliani-op50n20: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n21_giuliani-op50n21: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n22_giuliani-op50n22: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n25_giuliani-op50n25: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n26_giuliani-op50n26: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n27_giuliani-op50n27: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n28_giuliani-op50n28: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n29_giuliani-op50n29: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O50_giuliani-op50n32_giuliani-op50n32: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O51_giuliani-o51-09_giuliani-o51-09: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O51_giuliani-o51-10_giuliani-o51-10: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n02_giuliani-op59n02: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n04_giuliani-op59n04: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n08_giuliani-op59n08: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n10_giuliani-op59n10: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n11_giuliani-op59n11: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n13_giuliani-op59n13: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O59_giuliani-op59n14_giuliani-op59n14: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O78_giuliani-op78n01_giuliani-op78n01: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O78_giuliani-op78n02_giuliani-op78n02: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O78_giuliani-op78n03_giuliani-op78n03: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O78_giuliani-op78n04_giuliani-op78n04: sirve, pero ya hay 200 (queda de reserva)
+GiulianiM_O78_giuliani-op78n05_giuliani-op78n05: sirve, pero ya hay 200 (queda de reserva)
+GruberFX_stille-orig_stille-orig: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky11_horetzky11: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky14_horetzky14: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky15_horetzky15: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky16_horetzky16: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky17_horetzky17: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky19_horetzky19: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky1_horetzky1: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky20_horetzky20: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky22_horetzky22: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky24_horetzky24: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky26_horetzky26: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky27_horetzky27: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky28_horetzky28: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky29_horetzky29: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky2_horetzky2: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky32_horetzky32: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky34_horetzky34: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky35_horetzky35: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky36_horetzky36: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky38_horetzky38: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky39_horetzky39: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky3_horetzky3: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky41_horetzky41: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky42_horetzky42: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky43_horetzky43: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky44_horetzky44: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky46_horetzky46: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky47_horetzky47: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky48_horetzky48: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky49_horetzky49: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky50_horetzky50: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky51_horetzky51: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky52_horetzky52: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky53_horetzky53: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky54_horetzky54: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky57_horetzky57: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky58_horetzky58: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky59_horetzky59: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky5_horetzky5: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky60_horetzky60: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky6_horetzky6: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky7_horetzky7: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky8_horetzky8: sirve, pero ya hay 200 (queda de reserva)
+HoretzkyF_horetzky9_horetzky9: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesA_SixStudiesA: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesB_SixStudiesB: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesC_SixStudiesC: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesD_SixStudiesD: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesE_SixStudiesE: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_SixStudiesF_SixStudiesF: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferA_knjze12monferA: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferB_knjze12monferB: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferC_knjze12monferC: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferD_knjze12monferD: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferE_knjze12monferE: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferF_knjze12monferF: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferG_knjze12monferG: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferH_knjze12monferH: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferI_knjze12monferI: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferJ_knjze12monferJ: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferK_knjze12monferK: sirve, pero ya hay 200 (queda de reserva)
+KnjzeF_knjze12monferL_knjze12monferL: sirve, pero ya hay 200 (queda de reserva)
+KuffnerJ_air-varie_air-varie: sirve, pero ya hay 200 (queda de reserva)
+MatiegkaWT_Matiegka2_Matiegka2: sirve, pero ya hay 200 (queda de reserva)
+MatiegkaWT_Matiegka3_Matiegka3: sirve, pero ya hay 200 (queda de reserva)
+SorF_O1_sor_op1_2_sor_op1_2: sirve, pero ya hay 200 (queda de reserva)
+SorF_O1_sor_op1_3_sor_op1_3: sirve, pero ya hay 200 (queda de reserva)
+SorF_O1_sor_op_1_4_sor_op_1_4: sirve, pero ya hay 200 (queda de reserva)
+SorF_O1_sor_op_1_5_1_sor_op_1_5_1: sirve, pero ya hay 200 (queda de reserva)
+SorF_O1_sor_op_1_5_2_sor_op_1_5_2: sirve, pero ya hay 200 (queda de reserva)
+SorF_O2_sor_op2_2_sor_op2_2: sirve, pero ya hay 200 (queda de reserva)
+SorF_O2_sor_op2_nr4_sor_op2_nr4: sirve, pero ya hay 200 (queda de reserva)
+SorF_O2_sor_op2_nr5_sor_op2_nr5: sirve, pero ya hay 200 (queda de reserva)
+SorF_O2_sor_op2_nr6_sor_op2_nr6: sirve, pero ya hay 200 (queda de reserva)
+SorF_O35_sorf_op35_no9_sorf_op35_no9: sirve, pero ya hay 200 (queda de reserva)
+SorF_O45_sorf-op45n01_sorf-op45n01: sirve, pero ya hay 200 (queda de reserva)
+SorF_O45_sorf-op45n02_sorf-op45n02: sirve, pero ya hay 200 (queda de reserva)
+SorF_O45_sorf-op45n03_sorf-op45n03: sirve, pero ya hay 200 (queda de reserva)
+SorF_O45_sorf-op45n04_sorf-op45n04: sirve, pero ya hay 200 (queda de reserva)
+SorF_O45_sorf-op45n05_sorf-op45n05: sirve, pero ya hay 200 (queda de reserva)
+SorF_SorF_Andantino_SorF_Andantino: sirve, pero ya hay 200 (queda de reserva)
+Traditional_greensleeves_guitar_greensleeves_guitar: sirve, pero ya hay 200 (queda de reserva)

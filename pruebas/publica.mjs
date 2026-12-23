@@ -41,6 +41,6 @@ for (const f of todos.filter(f => /\.(m?js|css|html|svg)$/.test(f))) {
 }
 // alphaTab (MPL-2.0) debe seguir diciendo de quién es y dónde está su código
 for (const f of todos.filter(f => /\.m?js$/.test(f))) { const t = lee(f); if (t.includes('FICHIER GUITAR PRO')) ok(/MPL-2\.0|Mozilla Public License/.test(t) && t.includes('github.com/CoderLine/alphaTab'), `${f}: trae alphaTab y perdió su aviso de licencia`); }
-const can = JSON.parse(lee('canciones.json')); ok(can.length > 0 && can.every(c => c.id && c.es && c.en) && new Set(can.map(c => c.id)).size === can.length, 'canciones.json: hay canciones sin nombre o repetidas'); for (const c of can.filter(c => c.lv)) ok(c.cr?.[0] && c.cr[1], `canciones.json: ${c.id} no dice quién la transcribió o su licencia`);
+const can = JSON.parse(lee('canciones.json')); ok(can.length > 0 && can.every(c => c.id && c.es && c.en) && new Set(can.map(c => c.id)).size === can.length, 'canciones.json: hay canciones sin nombre o repetidas'); for (const c of can.filter(c => c.lv && !c.gr)) ok(c.cr?.[0] && c.cr[1], `canciones.json: ${c.id} no dice quién la transcribió o su licencia`);
 
 if (mal.length) { console.error(`${mal.length} problemas:\n` + mal.map(x => '  - ' + x).join('\n')); process.exit(1); } console.log(`Lista para publicar: ${n} revisiones bien, ${todos.length} archivos, ${can.length} canciones.`);

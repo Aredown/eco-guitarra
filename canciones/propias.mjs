@@ -1,18 +1,6 @@
 // "Para empezar": calentamientos, melodías tradicionales (dominio público) y progresiones, escritas a mano para esta app.
 // uso: node canciones/propias.mjs > canciones/propias.json      nota: "E4" una negra, "E4:2" dos, "r:1" silencio
-import { digita } from '../src/js/digitacion.js'; import { forma } from '../src/js/acordes.js';
-const S = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, alt = x => { const m = /^([A-G])([#b]?)(\d)$/.exec(x); return S[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1); };
-const T = { es: 'Tradicional', en: 'Traditional' }, L = [];
-const mel = (id, es, en, by, bpm, sig, txt, ac, x = {}) => {
-  const L1 = sig[0] * 4 / sig[1], N = [], b = []; let t = 0; for (const co of txt.trim().split('|')) { let u = t; for (const k of co.trim().split(/\s+/)) { const [n, d = 1] = k.split(':'); if (n !== 'r') N.push({ t: u, d: +d, p: alt(n), m: 1 }); u += +d; } const l = u - t; if (Math.abs(l - L1) > .01 && b.length && t && co !== txt.trim().split('|').at(-1)) throw Error(`${id}: compás de ${l} en ${t}: ${co}`); b.push(L1); t += L1; }
-  digita(N); sale(id, es, en, by, bpm, sig, N, b, ac, { lv: 0, ...x });
-};
-const prog = (id, es, en, bpm, sig, ac, x = {}) => {   // la app acompaña con bajo y arpegio suave
-  const L1 = sig[0] * 4 / sig[1], cs = ac.split('|'), N = []; cs.forEach((c, i) => { const l = c.trim().split(/\s+/), d = L1 / l.length; l.forEach((a, k) => { const f = forma(a), o = f.p.map((p, s) => ({ p, s, f: f.f[s], g: f.g[s] })).filter(z => z.p), t0 = i * L1 + k * d, pas = sig[1] === 8 ? .5 : .5; const pat = sig[1] === 8 ? [0, 2, 3, 4, 3, 2] : L1 === 3 ? [0, 2, 3, 4, 3, 2] : [0, 2, 3, 2, 4, 2, 3, 2]; for (let j = 0; j * pas < d - .01; j++) { const q = o[Math.min(pat[j % pat.length], o.length - 1)]; N.push({ t: t0 + j * pas, d: j ? pas * 2 : d, ...q, m: 1 }); } }); });
-  sale(id, es, en, { es: 'Práctica de acordes', en: 'Chord practice' }, bpm, sig, N, cs.map(() => L1), ac, { lv: 0, pr: 1, ...x });
-};
-function sale(id, es, en, by, bpm, sig, N, b, ac, x) { N.sort((a, q) => a.t - q.t || a.p - q.p); let u = 0; const n = []; for (const k of N) { const t = Math.round(k.t * 48); n.push(t - u, Math.round(k.d * 48), ((k.s * 20 + k.f) * 5 + k.g) * 4 + k.m); u = t; } const r = []; for (const l of b) { const z = Math.round(l * 48); if (r.at(-2) === z) r[r.length - 1]++; else r.push(z, 1); } L.push({ id, es, en, by: [by.es, by.en], bpm, sig, b: r, n, ...(ac ? { ac } : {}), ...x }); }
-const v2 = 'C4:.5 C4:.5';
+import { L, T, mel, prog } from './arma.mjs';
 mel('p-aire', 'Calentamiento: cuerdas al aire', 'Warm-up: open strings', { es: 'Las 6 cuerdas, una por una', en: 'All 6 strings, one by one' }, 60, [4, 4], 'E4 E4 E4 E4 | B3 B3 B3 B3 | G3 G3 G3 G3 | D3 D3 D3 D3 | A2 A2 A2 A2 | E2 E2 E2 E2 | E2 A2 D3 G3 | B3 E4 B3 G3 | D3 A2 E2:2', 0, { cal: 1 });
 mel('p-tres', 'Calentamiento: tres notas', 'Warm-up: three notes', { es: 'Primera cuerda: Mi, Fa y Sol', en: 'First string: E, F and G' }, 60, [4, 4], 'E4 E4 F4 F4 | G4 G4 F4:2 | E4 F4 G4 F4 | E4:4 | G4 F4 E4 F4 | G4 G4 G4:2 | F4 F4 E4 E4 | F4 G4 E4:2', 0, { cal: 1 });
 mel('p-alegria', 'Himno a la alegría', 'Ode to Joy', { es: 'Beethoven', en: 'Beethoven' }, 88, [4, 4], 'E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:.5 C4:2 | D4 D4 E4 C4 | D4 E4:.5 F4:.5 E4 C4 | D4 E4:.5 F4:.5 E4 D4 | C4 D4 G3:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:.5 C4:2', 'C|G|C|G|C|G|C|G C|G|G C|G C|D G|C|G|C|G C', { fam: 1 });

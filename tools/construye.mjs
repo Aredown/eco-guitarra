@@ -5,7 +5,7 @@ const R = path.resolve(import.meta.dirname, '..'), S = R + '/src', O = path.reso
 const com = { bundle: true, minify: true, target: ['es2021', 'safari15.4'], legalComments: 'eof', logLevel: 'warning' };
 await build({ ...com, entryPoints: [S + '/js/app.js'], outdir: O, format: 'esm', splitting: true, chunkNames: 'js/[name]-[hash]', loader: { '.json': 'json' } });
 await build({ ...com, entryPoints: [S + '/oido/obrero.js'], outfile: O + '/obrero.js', format: 'iife' }); await build({ ...com, bundle: false, entryPoints: [S + '/oido/toma.js'], outfile: O + '/toma.js' });
-const lee = f => JSON.parse(fs.readFileSync(f)); const can = [...lee(R + '/canciones/propias.json').map(c => ({ ...c, lv: 0 })), ...lee(R + '/canciones/clasicas.json').map(({ dif, ...c }) => c)]; fs.writeFileSync(O + '/canciones.json', JSON.stringify(can));
+const lee = f => JSON.parse(fs.readFileSync(f)); const can = [...lee(R + '/canciones/propias.json').map(c => ({ ...c, lv: 0 })), ...lee(R + '/canciones/estilos.json'), ...lee(R + '/canciones/clasicas.json').map(({ dif, ...c }) => c)]; fs.writeFileSync(O + '/canciones.json', JSON.stringify(can));
 fs.copyFileSync(S + '/datos/oido.bin', O + '/oido.bin'); fs.cpSync(S + '/datos/son', O + '/son', { recursive: true, filter: f => !f.endsWith('.json') }); if (fs.existsSync(S + '/publico')) fs.cpSync(S + '/publico', O, { recursive: true });
 const css = fs.readFileSync(S + '/estilo.css', 'utf8').replace(/\n/g, ''), html = fs.readFileSync(S + '/index.html', 'utf8'), acepta = TEL => '.gp,.gp3,.gp4,.gp5,.gpx,.gp7,.gp8,.mid,.midi,.musicxml,.mxl,.xml';
 for (const l of ['es', 'en']) {

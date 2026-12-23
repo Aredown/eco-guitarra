@@ -3,6 +3,7 @@
 // uso: DIST=... node pruebas/robot.cjs PUERTO caso [caso...]     casos: ver CASOS
 const { chromium, devices } = require('playwright'); const fs = require('fs'), path = require('path');
 const CASOS = {
+  riff: { c: 'r-uno', cam: 'mel', modo: 'tempo', errar: 0 }, cucaracha: { c: 'm-cucaracha', cam: 'mel', modo: 'tempo', errar: 0 }, adelita: { c: 'm-adelita', cam: 'mel', modo: 'wait', errar: 0 }, power: { c: 'r-power', cam: 'aco', modo: 'tempo', errar: 0 },
   espera: { c: 'p-alegria', cam: 'mel', modo: 'wait', errar: .1 }, tempo: { c: 'p-alegria', cam: 'mel', modo: 'tempo', errar: 0 }, tempomal: { c: 'p-alegria', cam: 'mel', modo: 'tempo', errar: .3 }, callado: { c: 'p-alegria', cam: 'mel', modo: 'tempo', mudo: 1 },
   aprende: { c: 'p-tres', cam: 'mel', modo: 'learn', errar: .05, seg: 100 }, acordes: { c: 'a-solre', cam: 'aco', modo: 'tempo', errar: 0 }, acordesesp: { c: 'a-dos', cam: 'aco', modo: 'wait', errar: 0 }, romance: { re: 'Romance', cam: 'todo', modo: 'tempo', errar: 0, vel: 70, seg: 60 },
 };
