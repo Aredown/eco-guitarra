@@ -251,5 +251,6 @@ Todas las muestras son [CC0](https://creativecommons.org/publicdomain/zero/1.0/d
 
 La red que escucha la guitarra se entrenó con estos datos. La app no los incluye.
 
+- **GuitarSet**, de Q. Xi, R. Bittner, J. Pauwels, X. Ye y J. P. Bello (ISMIR 2018). [Página](https://zenodo.org/records/3371780). Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Recortamos las grabaciones y les agregamos ruido, cuarto y micrófonos simulados.
 - **NSynth**, de Google Magenta. [Página](https://magenta.tensorflow.org/datasets/nsynth). Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
 - **Speech Commands**, de Google. [Artículo](https://arxiv.org/abs/1804.03209). Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).

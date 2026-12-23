@@ -1,0 +1,9 @@
+// En todas las canciones, caminos, afinaciones y cejillas: ¿lo que dice la tablatura suena a lo que se pide, y cabe en la mano? uso: node pruebas/afinaciones.mjs
+import fs from 'node:fs'; import { camino, AFIN } from '../src/js/cancion.js';
+const lee = f => { const j = JSON.parse(fs.readFileSync(new URL('../canciones/' + f + '.json', import.meta.url))); return Array.isArray(j) ? j : j.canciones; }, C = [...lee('propias'), ...lee('estilos'), ...lee('clasicas')], DIF = { std: 0, dropD: 0, medio: -1, tono: -2, dropCs: -1 }; let golpes = 0, notas = 0, mal = 0, anchos = 0, perdidas = 0, base = 0; const di = t => { if (mal++ < 12) console.log('MAL', t); };
+for (const c of C) for (const cual of ['mel', 'aco', 'todo']) { const B = camino(c, cual, {}); for (const afin of Object.keys(AFIN)) for (const cejilla of [0, 2, 5]) {
+  const k = camino(c, cual, { afin, cejilla }), q = `${c.id} ${cual} ${afin} cejilla ${cejilla}`; if (!k.pasos.length && B.pasos.length) di(q + ': sin pasos'); k.afin.forEach((a, s) => { if (a !== AFIN[afin][s] + cejilla) di(q + ': cuerda ' + (6 - s) + ' mal afinada'); }); let kn = 0;
+  for (const p of k.pasos) { golpes++; const cu = new Set(), T = []; for (const n of p.n) { notas++; kn++; if (n.p !== k.afin[n.s] + n.f) di(`${q}: cuerda ${6 - n.s} traste ${n.f} suena ${k.afin[n.s] + n.f}, pide ${n.p}`); if (n.f < 0 || n.f + cejilla > 24) di(`${q}: traste ${n.f}`); if (cu.has(n.s)) di(q + ': dos notas en la misma cuerda'); cu.add(n.s); if (n.f) T.push(n.f); } if (T.length > 1 && Math.max(...T) - Math.min(...T) > 4) anchos++; }
+  const b = B.pasos.reduce((s, p) => s + p.n.length, 0); if (cual !== 'aco') { base += b; perdidas += Math.max(0, b - kn); }
+} }
+console.log(`${C.length} canciones · ${golpes} golpes · ${notas} notas · ${mal} mal · estirones de más de 4 trastes: ${(anchos / golpes * 100).toFixed(2)} % · notas que se quitan por no caber: ${(perdidas / base * 100).toFixed(2)} %`); process.exit(mal ? 1 : 0);

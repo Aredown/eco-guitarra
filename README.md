@@ -18,7 +18,15 @@ A free web app to learn guitar. It listens to your guitar through the microphone
 **Install it.** iPhone or iPad: open it in Safari, tap Share, then “Add to Home Screen”. Android: open it in Chrome and tap “Install”. Computer: use Chrome or Edge and click the install icon in the address bar.
 
 **How it hears you.** A small network trained on guitar sounds runs in your browser and turns the microphone signal into notes; the app compares them with the ones in the tab. It hears which note you played, not which string or finger you used. It works best with one guitar, in tune, close to the microphone and in a quiet place. It does make mistakes, mostly with fast passages, big chords and noisy rooms.
-<!-- ACIERTOS -->
+
+Measured on real recordings of a guitarist the network had never heard (GuitarSet), with the same code the app runs:
+
+| | Slow notes it accepts | All notes | Wrongly marked, per 100 |
+|---|---|---|---|
+| Single notes | 98.5 % | 98.9 % | 2.8 |
+| Chords and accompaniment | 99.7 % | 96.5 % | 1.4 |
+
+It is lenient on purpose: it flags fewer than half of the wrong notes in red, but “Wait for me” does not move on until it hears the right one. With headset or laptop microphones (simulated on those same recordings) it accepts between 98 % and 99 % of slow notes.
 
 Something not working, or a piece you'd like to see? [Open an issue](https://github.com/Aredown/eco-guitarra/issues).
 
@@ -42,7 +50,15 @@ App gratis para aprender guitarra. Oye tu guitarra por el micrófono y te enseñ
 **Instalarla.** iPhone o iPad: ábrela en Safari, toca Compartir y luego «Agregar a inicio». Android: ábrela en Chrome y toca «Instalar». Compu: ábrela en Chrome o Edge y haz clic en el icono de instalar de la barra de direcciones.
 
 **Cómo te oye.** Una red pequeña, entrenada con sonidos de guitarra, corre en tu navegador y convierte lo que entra por el micrófono en notas; la app las compara con las de la tablatura. Oye qué nota tocaste, no en qué cuerda ni con qué dedo. Funciona mejor con una sola guitarra, afinada, cerca del micrófono y en un lugar callado. Sí se equivoca, sobre todo en pasajes rápidos, acordes grandes y cuartos con ruido.
-<!-- ACIERTOS -->
+
+Medido con grabaciones reales de un guitarrista que la red nunca había oído (GuitarSet), con el mismo código de la app:
+
+| | Golpes lentos que acepta | Todos los golpes | Errores falsos por cada 100 |
+|---|---|---|---|
+| Notas sueltas | 98.5 % | 98.9 % | 2.8 |
+| Acordes y acompañamiento | 99.7 % | 96.5 % | 1.4 |
+
+Es tolerante a propósito: marca en rojo menos de la mitad de las notas equivocadas, pero en «Espérame» no avanza hasta oír la correcta. Con micrófono de audífonos o de laptop (simulados sobre esas mismas grabaciones) acepta entre 98 y 99 % de los golpes lentos.
 
 ¿Algo no jala o quieres que agregue una pieza? [Escríbelo aquí](https://github.com/Aredown/eco-guitarra/issues).
 
@@ -72,7 +88,7 @@ Cada cambio en `main` se arma, se revisa y se publica solo con GitHub Actions. E
 Scores come from [Mutopia Project](https://github.com/MutopiaProject/MutopiaProject). Who transcribed each one, and under which license, is listed in [CREDITOS.md](CREDITOS.md) and inside the app, at the end of the song list.
 
 - Guitar sounds, all [CC0](licencias/CC0-1.0.txt): [Spanish Classical Guitar](https://github.com/freepats/spanish-classical-guitar) from FreePats, and [Shinyguitar](https://github.com/sfzinstruments/karoryfer.shinyguitar) and [Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar) by D. Smolken (Karoryfer Lecolds). A few samples, compressed.
-- The app's hearing was trained with those guitars plus [NSynth](https://magenta.tensorflow.org/datasets/nsynth) and [Speech Commands](https://www.tensorflow.org/datasets/catalog/speech_commands), both by Google, [CC BY 4.0](licencias/CC-BY-4.0.txt).
+- The app's hearing was trained with those guitars plus [GuitarSet](https://zenodo.org/records/3371780) by Q. Xi, R. Bittner, J. Pauwels, X. Ye and J. P. Bello (ISMIR 2018, [CC BY 4.0](licencias/CC-BY-4.0.txt)), [NSynth](https://magenta.tensorflow.org/datasets/nsynth) and [Speech Commands](https://www.tensorflow.org/datasets/catalog/speech_commands), both by Google, [CC BY 4.0](licencias/CC-BY-4.0.txt).
 - [alphaTab](https://github.com/CoderLine/alphaTab) 1.9.0 by Daniel Kuschny and contributors, to read Guitar Pro files: [MPL-2.0](licencias/MPL-2.0.txt). [What is used and where its source is](licencias/alphaTab.txt).
 
 ## License / Licencia

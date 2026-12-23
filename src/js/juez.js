@@ -1,6 +1,6 @@
 // Decide si lo que se oyó es lo que tocaba. No sabe de pantallas ni de audio, así se puede probar solo (pruebas/).
 // Lo esperado se acepta con poca seguridad; para marcar un error pide mucha y descarta lo que tiene otra explicación.
-export const U = { bien: .16, espera: .2, cerca: .5, nuevo: .3, mal: .75, junta: .75, acorde: .6, eco: .5, dB: 80, bulla: .08 };
+export const U = { bien: .16, espera: .14, cerca: .35, nuevo: .3, mal: .75, junta: .75, acorde: .6, eco: .4, dB: 80, bulla: .08 };
 const ARMON = [12, 19, 24, 28, 31, 34, 36];
 /** cuántas notas de un golpe hacen falta: una sola, ésa; dos, las dos; tres o más, el 60 % */
 export const hacenFalta = (n, ac) => ac ? Math.max(2, Math.ceil(n * .5)) : n <= 2 ? n : Math.ceil(n * U.acorde);
@@ -37,7 +37,7 @@ export class Juez {
     if (q !== null && this.oidas.has(q)) { this.anota(p, t); if (P.n.length > 1 && t - this.oidas.get(q) > U.junta) this.oidas.set(q, t); return null; }
     if (q !== null) {
       this.anota(p, t); this.oidas.set(q, t); for (const [z, u] of this.oidas) if (t - u > (P.ac ? .6 : U.junta * 1.6)) this.oidas.delete(z);
-      if (this.oidas.size >= hacenFalta(esp.length, P.ac)) return { listo: 1, oidas: new Set(this.oidas.keys()) }; return { oida: q };
+      if (this.oidas.size >= hacenFalta(esp.length, P.ac)) { if (x >= .5) this.raro = []; return { listo: 1, oidas: new Set(this.oidas.keys()) }; } return { oida: q };
     }
     if (P.ac) return x >= U.mal ? (this.anota(p, t), null) : null;
     if (x >= U.mal && !this.excusa(p, t, oir)) { const r = this.rec.at(-1); this.anota(p, t); if (r && r[0] === p && t - r[1] < .25) return null; return { mal: p }; } return null;
