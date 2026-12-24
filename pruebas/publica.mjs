@@ -31,6 +31,12 @@ for (const [dir, lang] of [['', 'es'], ['en/', 'en']]) {
   const ini = new URL(j.start_url, SITIO + dir).href, sc = new URL(j.scope, SITIO + dir).href; ok(ini === SITIO + dir, `${m}: start_url lleva a ${ini}`); ok(ini.startsWith(sc) && sc.startsWith(SITIO), `${m}: scope equivocado`);
   for (const i of j.icons || []) { const l = local(i.src, dir); if (ok(l && esta(l), `${m}: falta ${i.src}`)) { const p = png(l); ok(p && `${p.w}x${p.h}` === i.sizes, `${m}: ${i.src} no mide ${i.sizes}`); } } ok(j.icons?.some(i => i.sizes === '192x192') && j.icons.some(i => i.sizes === '512x512') && j.icons.some(i => i.purpose === 'maskable'), `${m}: faltan tamaños de icono`);
 }
+// ---------- términos y privacidad
+for (const [dir, lang] of [['', 'es'], ['en/', 'en']]) {
+  const f = dir + 'legal.html'; if (!ok(esta(f), `falta ${f}`)) continue; const h = lee(f), ids = [...h.matchAll(/id="([^"]+)"/g)].map(m => m[1]); ok(h.includes(`<html lang="${lang}"`), `${f}: idioma`); ok(!/undefined|\{\{/.test(h), `${f}: texto sin llenar`); ok(!/[\w.]+@[\w-]+\.\w+/.test(h), `${f}: trae un correo`); ok(JSON.parse(lista[1]).includes(f), `sw.js no guarda ${f}`);
+  for (const [x, u] of h.matchAll(/<a href="([^"]+)"[^>]*>/g)) { if (u.startsWith('#')) ok(ids.includes(u.slice(1)), `${f}: no existe ${u}`); else { const l = local(u.replace(/&amp;/g, '&'), dir); if (l === null) ok(/noopener/.test(x), `${f}: enlace sin noopener: ${u}`); else ok(esta(l), `${f}: falta ${u}`); } }
+  for (const [, u] of [lee(dir + 'index.html'), ...todos.filter(t => /^(app|js\/.*)\.js$/.test(t)).map(lee)].join('').matchAll(/legal\.html#(\w+)/g)) ok(ids.includes(u) || lee((dir ? '' : 'en/') + 'legal.html').includes(`id="${u}"`), `${f}: la app enlaza a #${u} y no existe`);
+}
 const mapa = lee('sitemap.xml'); for (const [, u] of mapa.matchAll(/(?:<loc>|href=")([^<"]+)/g)) { const l = local(u); ok(l && esta(l), `sitemap.xml: ${u} no existe`); } for (const d of ['', 'en/']) ok(mapa.includes(`<loc>${SITIO + d}</loc>`), `sitemap.xml: falta ${SITIO + d}`);
 
 // ---------- nada se pide a otros sitios (los enlaces normales sí se valen)

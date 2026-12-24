@@ -91,6 +91,10 @@ Scores come from [Mutopia Project](https://github.com/MutopiaProject/MutopiaProj
 - The app's hearing was trained with those guitars plus [GuitarSet](https://zenodo.org/records/3371780) by Q. Xi, R. Bittner, J. Pauwels, X. Ye and J. P. Bello (ISMIR 2018, [CC BY 4.0](licencias/CC-BY-4.0.txt)), [NSynth](https://magenta.tensorflow.org/datasets/nsynth) and [Speech Commands](https://www.tensorflow.org/datasets/catalog/speech_commands), both by Google, [CC BY 4.0](licencias/CC-BY-4.0.txt).
 - [alphaTab](https://github.com/CoderLine/alphaTab) 1.9.0 by Daniel Kuschny and contributors, to read Guitar Pro files: [MPL-2.0](licencias/MPL-2.0.txt). [What is used and where its source is](licencias/alphaTab.txt).
 
+## Terms, privacy and copyright / Términos, privacidad y derechos de autor
+
+[Terms, privacy and how to report something](https://aredown.github.io/eco-guitarra/en/legal.html) · [Términos, privacidad y cómo avisar si algo es tuyo](https://aredown.github.io/eco-guitarra/legal.html)
+
 ## License / Licencia
 
 The code is [MIT](LICENSE). Each song keeps the license of its score: [CC0](licencias/CC0-1.0.txt), [CC BY 4.0](licencias/CC-BY-4.0.txt), [CC BY-SA 4.0](licencias/CC-BY-SA-4.0.txt) or [CC BY-SA 3.0](licencias/CC-BY-SA-3.0.txt). The short tunes and chord exercises are CC0.

@@ -32,6 +32,14 @@ ${C.filter(c => c.lv === k).map(fila).join('\n')}
 
 Son melodías tradicionales o de autores del siglo XIX (Beethoven, James Pierpont, Stephen Foster), ya de dominio público. Las escribimos a mano para esta app, igual que los calentamientos y las progresiones de acordes.
 
+## Rock, blues, corridos y mexicanas
+
+- **Hechos para esta app** ([CC0](${URL_L('CC0')})): los riffs, patrones y progresiones que dicen «Eco Guitarra» o «Práctica de acordes». «La bamba» trae solo acordes. «Blues rock en La» usa el acompañamiento común del blues de 12 compases.
+- **Obras de dominio público, con arreglo nuestro** (CC0): Himno a la alegría, de Beethoven (murió en 1827); En la gruta del rey de la montaña, de Grieg (1907); Capricho 24, de Paganini (1840); Tocata y fuga en Re menor, de Bach (1750); Canon, de Pachelbel (1706).
+- **Tradicionales, de autor desconocido**: La casa del sol naciente, La cucaracha, La Adelita, La Llorona, Las mañanitas, La toma de Ciudad Juárez y los corridos de Leonardo Márquez, de Regalado y Tolentino y de Valerio Trujano. Van sin letra. Las melodías se revisaron con *El corrido mexicano*, de Vicente T. Mendoza, la Colección Essen de canciones populares y las partituras de dominio público de PDMX.
+
+¿Algo de aquí es tuyo o le falta crédito? [Avísanos](https://aredown.github.io/eco-guitarra/legal.html#derechos).
+
 ## Sonidos de guitarra
 
 Todas las muestras son [CC0](${URL_L('CC0')}), es decir, dominio público.
@@ -48,6 +56,7 @@ Todas las muestras son [CC0](${URL_L('CC0')}), es decir, dominio público.
 
 La red que escucha la guitarra se entrenó con estos datos. La app no los incluye.
 
+- **GuitarSet**, de Q. Xi, R. Bittner, J. Pauwels, X. Ye y J. P. Bello (ISMIR 2018). [Página](https://zenodo.org/records/3371780). Licencia [CC BY 4.0](${URL_L('CC BY 4.0')}). Recortamos las grabaciones y les agregamos ruido, cuarto y micrófonos simulados.
 - **NSynth**, de Google Magenta. [Página](https://magenta.tensorflow.org/datasets/nsynth). Licencia [CC BY 4.0](${URL_L('CC BY 4.0')}).
 - **Speech Commands**, de Google. [Artículo](https://arxiv.org/abs/1804.03209). Licencia [CC BY 4.0](${URL_L('CC BY 4.0')}).
 `);

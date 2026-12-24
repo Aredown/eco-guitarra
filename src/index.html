@@ -30,7 +30,7 @@
   <div id="list"></div>
   <input type="file" id="fTab" accept="{{acepta}}" hidden><input type="file" id="fAud" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.flac" hidden></dialog>
 
-<dialog id="dHola"><h2 tabindex="-1" autofocus>{{hola}}</h2><p>{{holaN}}</p><button id="hCero" class="big pri"><b>{{holaCero}}</b></button><button id="hSe" class="big"><b>{{holaSe}}</b></button></dialog>
+<dialog id="dHola"><h2 tabindex="-1" autofocus>{{hola}}</h2><p>{{holaN}}</p><button id="hCero" class="big pri"><b>{{holaCero}}</b></button><button id="hSe" class="big"><b>{{holaSe}}</b></button><p class="fine">{{legalHola}}</p></dialog>
 
 <dialog id="dCero"><div class="dh"><h2 tabindex="-1" autofocus id="ceT"></h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div><div id="ceC"></div><div class="row ceB"><button id="ceA">{{ant}}</button><span id="ceD" aria-hidden="true"></span><button id="ceS" class="pri">{{sig}}</button></div></dialog>
 
@@ -43,7 +43,7 @@
   <div id="micOpt" hidden><label>{{microfono}} <select id="dev"></select></label><p id="micAv" class="fine" role="status"></p><div class="test"><div id="heard">{{prueba}}</div></div>
     <details id="pru"><summary><b>{{pruT}}</b><span>{{pruN}}</span></summary><div class="row"><button id="pruA">{{pruA}}</button><button id="pruG" hidden>{{pruG}}</button></div><p id="pruS" role="status"></p><p class="fine">{{pruP}}</p></details></div>
   <label class="ck"><input type="checkbox" id="phones"> {{audif}}</label><p class="fine">{{audifN}}</p>
-  <div class="row" id="inGo" hidden><button id="cGo" class="pri">{{listo}}</button><button id="cTune">{{antesAf}}</button></div><p class="fine">{{cerca}}</p></dialog>
+  <div class="row" id="inGo" hidden><button id="cGo" class="pri">{{listo}}</button><button id="cTune">{{antesAf}}</button></div><p class="fine">{{cerca}}</p><p class="fine">{{legalMic}}</p></dialog>
 
 <dialog id="dTune"><div class="dh"><h2 tabindex="-1" autofocus>{{dAfina}}</h2><button class="x" data-close aria-label="{{cerrar}}">✕</button></div>
   <div id="afNota"><b>–</b><span id="afQue">{{afNada}}</span></div><canvas id="afCv"></canvas><div id="afCu" role="group"></div>
