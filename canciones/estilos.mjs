@@ -2,7 +2,7 @@
 // uso: node canciones/estilos.mjs > canciones/estilos.json
 import { L, T, mel, prog, tab } from './arma.mjs';
 const O = { es: 'Riff original de Eco Guitarra', en: 'Original Eco Guitarra riff' }, P = { es: 'Patrón original de Eco Guitarra', en: 'Original Eco Guitarra pattern' }, R = { gr: 'rock' }, M = { gr: 'mex' };
-const C = { es: 'Corrido tradicional', en: 'Traditional corrido' };
+const C = { es: 'Corrido tradicional mexicano', en: 'Traditional Mexican corrido' };
 const de = (es, en = es) => ({ es: `${es}, en versión rock`, en: `${en}, rock version` });
 // ---------- rock y blues, de menos a más
 tab('r-uno', 'Mi primer riff (una cuerda)', 'My first riff (one string)', O, 92, [4, 4], '6.0:.5 6.0:.5 6.3 6.0:.5 6.0:.5 6.5 | 6.0:.5 6.0:.5 6.3 6.2 6.0 | 6.0:.5 6.0:.5 6.3 6.0:.5 6.0:.5 6.5 | 6.7 6.5 6.3 6.0 | 6.0:.5 6.0:.5 6.3 6.0:.5 6.0:.5 6.5 | 6.0:.5 6.0:.5 6.3 6.2 6.0 | 6.7:.5 6.7:.5 6.5:.5 6.5:.5 6.3:.5 6.3:.5 6.2:.5 6.2:.5 | 6.0:4', 'E5|E5|E5|E5|E5|E5|E5|E5', { ...R });
@@ -35,7 +35,7 @@ mel('m-trujano', 'Corrido de Valerio Trujano', 'Corrido of Valerio Trujano', C, 
 prog('m-dos', 'Corrido de dos acordes (Sol y Re7)', 'Two-chord corrido (G and D7)', 96, [2, 4], 'G|G|G|G|D7|D7|D7|D7|D7|D7|D7|D7|G|G|G|G', { ...M, lv: 1, pr: 1 });
 prog('m-ranchera', 'Vals ranchero (Do, Sol7 y Fa)', 'Ranchera waltz (C, G7 and F)', 112, [3, 4], 'C|C|C|C|G7|G7|G7|G7|G7|G7|G7|G7|C|C|C|C7|F|F|C|C|G7|G7|C|C', { ...M, lv: 1, pr: 1 });
 tab('m-bajeo', 'Bajeo norteño', 'Norteño bass line', P, 92, [4, 4], '6.3 4.0+3.0 5.2 4.0+3.0 | 6.3 4.0+3.0 4.0 5.2 | 4.0 3.2+2.1 5.0 3.2+2.1 | 4.0 5.0 5.2 5.4 | 4.0 3.2+2.1 5.0 3.2+2.1 | 4.0 3.2+2.1 5.0 3.2+2.1 | 6.3 4.0+3.0 5.2 4.0+3.0 | 6.3 5.2 6.3:2', 'G|G|D7|D7|D7|D7|G|G', { ...M, lv: 2 });
-prog('m-bamba', 'La bamba (acordes)', 'La Bamba (chords)', 92, [4, 4], 'C F|G|C F|G|C F|G|C F|G|C F|G|C F|G|C', { ...M, lv: 1, pr: 1, fam: 1 });
+prog('m-bamba', 'La bamba (acordes)', 'La Bamba (chords)', 92, [4, 4], 'C F|G|C F|G|C F|G|C F|G|C F|G|C F|G|C', { ...M, by: ['Son jarocho tradicional de Veracruz', 'Traditional son jarocho, Veracruz'], lv: 1, pr: 1, fam: 1 });
 prog('m-tumbado', 'Acordes estilo corrido tumbado', 'Corrido tumbado style chords', 76, [6, 8], 'Am|Am|G|G|F|F|E7|E7|Am|Am|Dm|Dm|E7|E7|Am|Am', { ...M, lv: 2, pr: 1, fam: 1 });
 tab('m-requinto', 'Requinto estilo corrido tumbado', 'Corrido tumbado style lead', P, 72, [6, 8], '1.0:.5 2.1:.5 1.0:.5 1.3:.5 1.1:.5 1.0:.5 | 2.1:.5 3.2:.5 2.1:.5 1.0:1.5 | 1.3:.5 2.3:.5 1.3:.5 1.5(4):.5 1.3:.5 1.1:.5 | 1.0:.5 2.3:.5 2.0:.5 3.0:1.5 | 1.1:.5 2.1:.5 1.1:.5 1.3:.5 1.1:.5 1.0:.5 | 2.1:.5 3.2:.5 2.1:.5 1.1:1.5 | 1.0:.5 2.0:.5 3.1:.5 2.0:.5 2.3:.5 2.1:.5 | 2.0:.5 3.1:.5 2.0:.5 1.0:1.5 | 1.0:.5 2.1:.5 1.0:.5 1.3:.5 1.1:.5 1.0:.5 | 2.1:.5 2.0:.5 3.2:.5 3.2:1.5', 'Am|Am|G|G|F|F|E7|E7|Am|Am', { ...M, lv: 3 });
 console.log('[\n' + L.map(x => JSON.stringify(x)).join(',\n') + '\n]');

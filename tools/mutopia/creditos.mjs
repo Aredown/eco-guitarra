@@ -34,9 +34,9 @@ Son melodías tradicionales o de autores del siglo XIX (Beethoven, James Pierpon
 
 ## Rock, blues, corridos y mexicanas
 
-- **Hechos para esta app** ([CC0](${URL_L('CC0')})): los riffs, patrones y progresiones que dicen «Eco Guitarra» o «Práctica de acordes». «La bamba» trae solo acordes. «Blues rock en La» usa el acompañamiento común del blues de 12 compases.
+- **Hechos para esta app** ([CC0](${URL_L('CC0')})): los riffs, patrones y progresiones que dicen «Eco Guitarra» o «Práctica de acordes». «Blues rock en La» usa el acompañamiento común del blues de 12 compases.
 - **Obras de dominio público, con arreglo nuestro** (CC0): Himno a la alegría, de Beethoven (murió en 1827); En la gruta del rey de la montaña, de Grieg (1907); Capricho 24, de Paganini (1840); Tocata y fuga en Re menor, de Bach (1750); Canon, de Pachelbel (1706).
-- **Tradicionales, de autor desconocido**: La casa del sol naciente, La cucaracha, La Adelita, La Llorona, Las mañanitas, La toma de Ciudad Juárez y los corridos de Leonardo Márquez, de Regalado y Tolentino y de Valerio Trujano. Van sin letra. Las melodías se revisaron con *El corrido mexicano*, de Vicente T. Mendoza, la Colección Essen de canciones populares y las partituras de dominio público de PDMX.
+- **Tradicionales, de autor desconocido**: La casa del sol naciente, La cucaracha, La Adelita, La Llorona (Oaxaca), La bamba (son jarocho de Veracruz, solo los acordes), Las mañanitas, La toma de Ciudad Juárez y los corridos de Leonardo Márquez, de Regalado y Tolentino y de Valerio Trujano. Van sin letra. Las melodías se revisaron con *El corrido mexicano*, de Vicente T. Mendoza, la Colección Essen de canciones populares y las partituras de dominio público de PDMX.
 
 ¿Algo de aquí es tuyo o le falta crédito? [Avísanos](https://aredown.github.io/eco-guitarra/legal.html#derechos).
 
